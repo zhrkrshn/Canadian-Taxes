@@ -5,7 +5,8 @@ Benefit Return), in the style of [py1040](https://github.com/b-k/py1040). It tar
 the 2026 tax year.
 
 > **Status:** early setup. The calculation engine and the interview work, and the
-> 2026 federal tax brackets are in `tax_data/y2026.py`. No forms have been entered
+> 2026 federal tax brackets and non-refundable credit amounts are in
+> `tax_data/y2026.py`. No forms have been entered
 > yet. Rates and form lines are added form by form, each taken from official Canada
 > Revenue Agency (CRA) and provincial sources and cited in
 > [docs/SOURCES.md](docs/SOURCES.md).
