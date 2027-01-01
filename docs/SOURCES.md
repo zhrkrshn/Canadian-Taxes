@@ -15,4 +15,10 @@ figures are added.
 
 ## Recorded
 
-_None yet._
+| Figures | Source | Read on | Used in |
+| --- | --- | --- | --- |
+| 2026 federal tax brackets and rates (14%, 20.5%, 26%, 29%, 33%) | CRA, [Current year tax rates and income brackets (2026)](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html) | 2027-01-01 (page dated 2027-01-01) | `tax_data/y2026.py` |
+| 2026 bracket thresholds (cross-check) | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py` |
+
+Note: canada.ca refuses plain HTTP clients such as curl; read it with a browser
+(for example headless Chromium through Playwright).
