@@ -4,10 +4,11 @@ A calculator for one Canadian personal income tax return (the T1 Income Tax and
 Benefit Return), in the style of [py1040](https://github.com/b-k/py1040). It targets
 the 2026 tax year.
 
-> **Status:** early setup. The calculation engine and the interview work; no tax
-> forms or rates have been entered yet. Rates and form lines will be added form by
-> form, each taken from official Canada Revenue Agency (CRA) and provincial sources
-> and cited in [docs/SOURCES.md](docs/SOURCES.md).
+> **Status:** early setup. The calculation engine and the interview work, and the
+> 2026 federal tax brackets are in `tax_data/y2026.py`. No forms have been entered
+> yet. Rates and form lines are added form by form, each taken from official Canada
+> Revenue Agency (CRA) and provincial sources and cited in
+> [docs/SOURCES.md](docs/SOURCES.md).
 
 ## How it works
 
