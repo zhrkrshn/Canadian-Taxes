@@ -27,6 +27,8 @@ figures are added.
 | 2026 Ontario credit rate (5.05%), indexed credit amounts, medical expense ceiling ($2,940), donation rates, tax reduction amounts ($300, $554), farmer food donation rate, LIFT credit description | Ontario Ministry of Finance, [2026 Fall Statement: Descriptions of Tax Provisions](https://budget.ontario.ca/2026/fallstatement/provisions.html) | 2027-01-02 | `tax_data/y2026_on.py` |
 | 2026 Ontario basic personal, age, pension, disability and spouse amounts (cross-check) | CRA, [Form TD1ON, 2026](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf) | 2027-01-02 | `tax_data/y2026_on.py` |
 | 2026 Ontario surtax thresholds ($5,818 at 20%, $7,446 at 36%), health premium chart, tax reduction formula | CRA, [T4127 Payroll Deductions Formulas, 122nd edition (January 1, 2026)](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html), Ontario factors V1, V2 and S; July 2026 edition for the basic amount and surtax table | 2027-01-02 | `tax_data/y2026_on.py` |
+| 2026 LIFT credit figures (5.05%, $875, $32,500, $65,000, 5%) | Ontario Ministry of Finance, [2026 Fall Statement: Descriptions of Tax Provisions](https://budget.ontario.ca/2026/fallstatement/provisions.html) | 2027-01-02 | `tax_data/y2026_on.py` |
+| Schedule ON428-A layout: employment income, adjusted net income and family net income | CRA, [Schedule ON428-A (5006-A), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-a.html) e-text (2026 not yet published) | 2027-01-02 | `forms/on428a.py` |
 | ON428 layout and line numbers | CRA, [Form ON428 (5006-C), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html) e-text (2026 not yet published) | 2027-01-02 | `forms/on428.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
 
@@ -47,8 +49,12 @@ figures are added.
   dependants' medical expenses (Worksheet ON428), Ontario dividend tax credit,
   tax on split income, minimum tax carryover and additional minimum tax,
   Schedule ON(S11) tuition, Schedule ON(S2) transfers, provincial foreign tax
-  credit (Form T2036), and the LIFT credit (Schedule ON428-A).
-- Re-check `forms/on428.py` against the 2026 ON428 when it is published.
+  credit (Form T2036).
+- Re-check `forms/on428.py` and `forms/on428a.py` against the 2026 ON428 and
+  Schedule ON428-A when they are published.
+- Schedule ON428-A uses your spouse's net income from line 23600 of their
+  return; if it would be negative before the floor at zero, enter that negative
+  amount.
 - Find a 2026 source for the educator school supply credit (25%, $1,000).
 - Re-check `forms/t1.py`, `forms/t1_federal_tax.py` and `forms/t1_refund.py` against the 2026 return (5000-R) when it is published.
 - Lines 23500 (social benefits repayment) and 25000 with net federal supplements
