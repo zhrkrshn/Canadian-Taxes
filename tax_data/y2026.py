@@ -23,3 +23,61 @@ FEDERAL_BRACKETS = [
     (181_440, 0.29),
     (258_482, 0.33),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Federal non-refundable tax credits
+#
+# More sources (read 2027-01-01, see docs/SOURCES.md):
+#   [F]  Department of Finance, "Report on the Impact of Reducing the Lowest
+#        Marginal Personal Income Tax Rate on Non-Refundable Tax Credits" (June 2026)
+#        https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html
+#   [W25] CRA, 5000-D1 Federal Worksheet, 2025 (the 2026 version is not yet
+#        published). Used only for how a calculation is laid out, never for amounts.
+# ---------------------------------------------------------------------------
+
+# Rate applied to the total of the credit amounts. [F]: "The credit rate applied to
+# most non-refundable tax credits ... is legislatively based on the lowest personal
+# income tax rate (14 per cent in 2026)."
+NON_REFUNDABLE_CREDIT_RATE = 0.14
+
+# Line 30000, basic personal amount. [I] and [F] footnote 1: a minimum amount
+# available to everyone plus a supplement that phases out between the start of the
+# 29% bracket and the start of the 33% bracket. The straight-line phase-out follows
+# the layout of the [W25] line 30000 calculation.
+BPA_BASE = 14_829                  # [I], [F]
+BPA_SUPPLEMENT = 1_623             # [I], [F]
+BPA_MAX = 16_452                   # [I], [F]: BPA_BASE + BPA_SUPPLEMENT
+BPA_PHASE_OUT_START = FEDERAL_BRACKETS[3][0]   # 181,440, start of the 29% bracket
+BPA_PHASE_OUT_END = FEDERAL_BRACKETS[4][0]     # 258,482, start of the 33% bracket
+
+# Line 30100, age amount (65 or older at the end of the year). [I].
+AGE_AMOUNT = 9_208
+AGE_AMOUNT_THRESHOLD = 46_432
+# Rate at which the age amount falls as net income exceeds the threshold.
+# From [W25] line 30100, line 5 ("Applicable rate 15%"). Re-check against the
+# 2026 Federal Worksheet when it is published.
+AGE_AMOUNT_REDUCTION_RATE = 0.15
+
+# Other amounts from [I] "Amounts relating to non-refundable tax credits".
+# Line numbers in these comments are from the 2025 return (5000-R).
+CANADA_EMPLOYMENT_AMOUNT = 1_501               # line 31260, maximum
+CAREGIVER_AMOUNT_CHILD = 2_740                 # children under 18, dependent spouse, eligible dependant
+CAREGIVER_AMOUNT_INFIRM_18_PLUS = 8_773        # other infirm dependants 18 or older, maximum
+CAREGIVER_NET_INCOME_THRESHOLD = 20_601
+DISABILITY_AMOUNT = 10_341                     # line 31600
+DISABILITY_SUPPLEMENT_CHILD = 6_032            # maximum supplement for children
+DISABILITY_CARE_EXPENSE_THRESHOLD = 3_533      # child care and attendant care expenses
+ADOPTION_EXPENSES_MAX = 19_972                 # line 31300, per adoption
+MEDICAL_EXPENSE_NET_INCOME_CEILING = 2_890     # line 33099: lesser of this and 3% of net income
+MEDICAL_EXPENSE_NET_INCOME_RATE = 0.03         # [I] "(3% of net income ceiling)", [F] Table 2
+
+# Fixed amounts from [F] Table 2, "Maximum Credit Amount (2026)".
+PENSION_INCOME_AMOUNT_MAX = 2_000              # line 31400
+HOME_BUYERS_AMOUNT_MAX = 10_000                # line 31270
+HOME_ACCESSIBILITY_EXPENSES_MAX = 20_000       # line 31285
+VOLUNTEER_FIREFIGHTERS_AMOUNT = 6_000          # line 31220
+SEARCH_AND_RESCUE_VOLUNTEERS_AMOUNT = 6_000    # line 31240
+
+# Not yet included: the Top-Up Tax Credit (line 34990), which [F] says applies
+# for 2025 to 2030. Its 2026 calculation will come from the 2026 Federal Worksheet.
