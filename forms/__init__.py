@@ -20,6 +20,7 @@ FORM_MODULES = [
     "t1",              # T1 Income Tax and Benefit Return (5000-R), Steps 2 to 4
     "schedule_5",      # Schedule 5, spouse and dependant amounts
     "schedule_8",      # Schedule 8 (CPP) and Form T2204 (EI overpayment)
+    "schedule_9",      # Schedule 9, donations and gifts
     "t1_federal_ws",   # Federal Worksheet
     "t1_federal_tax",  # T1 Step 5: Federal tax
     "t1_refund",       # T1 Step 6: Refund or balance owing

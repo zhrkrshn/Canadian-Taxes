@@ -154,3 +154,19 @@ EI_MAX_INSURABLE_EARNINGS = 68_900
 EI_RATE = 0.0163
 # [T2204-25] premiums are refunded, not claimed, on insurable earnings of $2,000 or less.
 EI_MIN_INSURABLE_EARNINGS = 2_000
+
+# ---------------------------------------------------------------------------
+# Schedule 9, donations and gifts. Layout from the 2025 Schedule 9 [S9-25].
+# [F] "Only the first $200 of an individual's charitable donation claim is
+# subject to the lowest income tax rate": 14% for 2026 ([R]). The rates above
+# $200 are the 29% and 33% bracket rates ([R]); 33% applies to the part of the
+# claim matching taxable income above the start of the 33% bracket. The 75% of
+# net income limit is from [S9-25] and CRA's line 34900 page.
+# ---------------------------------------------------------------------------
+DONATION_LOW_RATE_LIMIT = 200
+DONATION_RATE_FIRST_200 = FEDERAL_BRACKETS[0][1]
+DONATION_RATE_OVER_200 = 0.29
+DONATION_RATE_TOP = FEDERAL_BRACKETS[-1][1]
+DONATION_TOP_THRESHOLD = FEDERAL_BRACKETS[-1][0]
+DONATION_NET_INCOME_LIMIT = 0.75
+DONATION_CAPITAL_GIFT_RATE = 0.25

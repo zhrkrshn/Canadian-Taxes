@@ -11,9 +11,10 @@ when the CRA publishes it.
 
 Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
 Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
-or form not built yet (for example Schedule 9, Schedule 11) are
+or form not built yet (for example Schedule 11) are
 entered by hand for now. Lines 30300 to 30450 come from Schedule 5,
-forms/schedule_5.py; lines 30800 to 31200 from Schedule 8, forms/schedule_8.py.
+forms/schedule_5.py; lines 30800 to 31200 from Schedule 8, forms/schedule_8.py; line 34900
+from Schedule 9, forms/schedule_9.py.
 """
 
 from cells import Cell
@@ -113,7 +114,7 @@ def cells(data, situation=None):
         Cell("credit_amounts_at_rate", "33800", "Line 33500 multiplied by the credit rate (%g%%)"
              % (d.NON_REFUNDABLE_CREDIT_RATE * 100),
              lambda cv: credit_value(cv("total_credit_amounts"), d)),
-        _inp("donations_credit", "34900", "Donations and gifts (Schedule 9)", "donations"),
+        # Line 34900 comes from Schedule 9, forms/schedule_9.py.
         # The 2026 Top-Up Tax Credit calculation is not yet published; see docs/SOURCES.md.
         _inp("top_up_credit", "34990", "Top-up tax credit (Federal Worksheet)", "other_items"),
         Cell("non_refundable_credits", "35000", "Total federal non-refundable tax credits",

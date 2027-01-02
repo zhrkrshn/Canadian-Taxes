@@ -40,6 +40,7 @@ figures are added.
 | 2026 CPP figures (maximum pensionable earnings $74,600, additional maximum $85,000, basic exemption $3,500, rates 4.95% base, 1% first additional, 4% second additional) and EI figures (maximum insurable earnings $68,900, rate 1.63%, maximum premium $1,123.07) | CRA, [T4127 Payroll Deductions Formulas, 122nd edition (January 1, 2026)](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html), chapter 8 tables | 2027-01-02 | `tax_data/y2026.py` |
 | Schedule 8 (lines 22200, 22215, 30800, 31000, 42100, 44800): layout of Parts 2 to 5, proration by months, the 83.1933% base share | CRA, [Schedule 8 (5000-S8), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s8.html) e-text (2026 not yet published) | 2027-01-02 | `forms/schedule_8.py` |
 | Form T2204 (lines 31200, 45000): layout; premiums on insurable earnings of $2,000 or less are refunded; overpayments of $1 or less are not | CRA, [T2204 Employee Overpayment of Employment Insurance Premiums, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2204.html); [Line 31200](https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31200-employment-insurance-premiums-through-employment.html) | 2027-01-02 | `forms/schedule_8.py` |
+| Schedule 9 (line 34900): layout, the 75% of net income limit, 25% of gifts of capital property; federal rates on the first $200 (lowest rate) and above (29%, or 33% on the part matching taxable income in the top bracket) | CRA, [Schedule 9 (5000-S9), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s9.html) e-text and [Line 34900: how much you can claim](https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-34900-donations-gifts/how-much-claim.html); Department of Finance report above ("Only the first $200 ... is subject to the lowest income tax rate"); 2026 rates and top bracket from the CRA rates page | 2027-01-02 | `forms/schedule_9.py`, `tax_data/y2026.py` |
 | Schedule 5 (lines 30300, 30400, 30425, 30450): layout and rules (claimant's basic personal amount plus the caregiver amount, minus the spouse's or dependant's net income; caregiver base = threshold + maximum) | CRA, [Schedule 5 (5000-S5), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s5.html) e-text (2026 not yet published) | 2027-01-02 | `forms/schedule_5.py` |
 | 2026 Canada caregiver amounts ($2,740; $8,773 above $20,601) and the spouse and eligible dependant maximums used to check Schedule 5 | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py`, `tests/test_schedule_5.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
@@ -49,7 +50,7 @@ figures are added.
 - Re-check the 15% age amount reduction rate and the basic personal amount
   calculation against the 2026 Federal Worksheet (5000-D1) when it is published.
 - Step 5 lines entered by hand until their schedules or forms are built:
-  Schedule 9 (donations), Schedule 11 (tuition), and the Part C
+ Schedule 11 (tuition), and the Part C
   credits other than the dividend and political contribution credits.
 - Re-check the federal dividend tax credit rates and the political contribution
   tiers against the 2026 Federal Worksheet when it is published.
@@ -60,6 +61,9 @@ figures are added.
   18 or 70 during the year except through the number of months entered, Form
   CPT20 beyond the two amounts asked for, or the QPP. Net self-employment losses
   are taken as zero earnings. Form T2204 does not handle Quebec (Schedule 10).
+- Schedule 9: the charts for gifts of capital property (lines 33700 and 33900)
+  are entered as their results. Gifts in the year of death (100% limit) are not
+  handled.
 - The pension income amount does not yet handle pension splitting (Form T1032).
 - The Federal Worksheet handles up to three other dependants for line 33199 and
   one dependant for the line 31800 disability transfer.

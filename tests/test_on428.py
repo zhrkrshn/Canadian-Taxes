@@ -98,7 +98,7 @@ class OntarioReturnTest(unittest.TestCase):
         self.assertEqual(v["on_allowable_medical"], 2_060)
 
     def test_donations(self):
-        v = run({"donations": True}, other_income=80_000, eligible_donations=1_200)
+        v = run({"donations": True}, other_income=80_000, donations_charities=1_200)
         self.assertEqual(v["on_donations_credit"], round(200 * 0.0505 + 1_000 * 0.1116, 2))
 
     def test_lift_reduces_ontario_tax(self):
