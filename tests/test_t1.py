@@ -1,23 +1,12 @@
 import unittest
 
 import forms.t1 as t1
-import forms.t1_federal_tax as fed
-import forms.schedule_5 as s5
-import forms.t1_federal_ws as ws
-from cells import CellSet
 from tax_data import load
+from tests.helper import build
 
 
 def t1_set(**inputs):
-    cs = CellSet()
-    # Line 23500 comes from the Federal Worksheet, which reads lines of Step 5.
-    for f in (t1, s5, ws, fed):
-        cs.add_form(f.FORM_ID, f.cells(load(2026), {}))
-    unknown = set(inputs) - set(cs.cells)
-    assert not unknown, unknown
-    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
-    assert not not_inputs, "calculated, not entered: %s" % not_inputs
-    cs.inputs = inputs
+    cs = build({}, inputs, provincial=False)
     cs.compute(*t1.RESULTS)
     return cs
 
@@ -46,7 +35,10 @@ class T1Test(unittest.TestCase):
         self.assertEqual(cs.values["total_income"], 20_000)
         # Line 25000 takes line 14700 when there are no net federal supplements.
         self.assertEqual(cs.values["other_payments_deduction"], 5_000)
-        self.assertEqual(cs.values["taxable_income"], 15_000)
+        # Schedule 8 Part 4 on 15,000 of self-employment earnings: half the base
+        # contributions plus the first additional, (11,500 x 9.9% / 2) + 11,500 x 2%.
+        self.assertEqual(cs.values["cpp_self_employment_deduction"], 799.25)
+        self.assertEqual(cs.values["taxable_income"], 15_000 - 799.25)
 
     def test_line_25000_with_net_federal_supplements(self):
         cs = t1_set(oas_pension=8_000, net_federal_supplements=2_000,

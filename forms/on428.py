@@ -125,10 +125,10 @@ def cells(data, situation=None):
              _sum("on_credits_before_medical", "on_allowable_medical")),
         Cell("on_credit_amounts_at_rate", "58840", "Line 58800 multiplied by %g%%" % (rate * 100),
              lambda cv: round(cv("on_total_credit_amounts") * rate, 2)),
-        _inp("eligible_donations", "", "Total eligible donations and gifts you are claiming this year (Schedule 9)", "donations"),
+        # The donations and gifts claimed come from line 12 of Schedule 9.
         Cell("on_donations_credit", "58969", "Ontario credit for donations and gifts",
-             lambda cv: round(min(cv("eligible_donations"), o.DONATION_LOW_RATE_LIMIT) * o.DONATION_RATE_FIRST_200
-                              + max(0, cv("eligible_donations") - o.DONATION_LOW_RATE_LIMIT)
+             lambda cv: round(min(cv("donations_claimed"), o.DONATION_LOW_RATE_LIMIT) * o.DONATION_RATE_FIRST_200
+                              + max(0, cv("donations_claimed") - o.DONATION_LOW_RATE_LIMIT)
                               * o.DONATION_RATE_OVER_200, 2), flags="o"),
         Cell("on_non_refundable_credits", "61500", "Ontario non-refundable tax credits",
              _sum("on_credit_amounts_at_rate", "on_donations_credit")),

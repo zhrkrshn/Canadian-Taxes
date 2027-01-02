@@ -130,3 +130,75 @@ MEDICAL_SUPPLEMENT_MIN_EARNINGS = 4_478
 MEDICAL_SUPPLEMENT_FAMILY_THRESHOLD = 33_960
 MEDICAL_SUPPLEMENT_RATE = 0.25
 MEDICAL_SUPPLEMENT_REDUCTION_RATE = 0.05
+
+# ---------------------------------------------------------------------------
+# CPP contributions (Schedule 8) and EI premiums (Form T2204)
+#
+# [T4127] CRA, T4127 Payroll Deductions Formulas, 122nd edition (January 1,
+#         2026), chapter 8 tables for CPP and EI. [S8-25] and [T2204-25], the
+#         2025 Schedule 8 and Form T2204, for the layout and the $2,000 rule.
+# ---------------------------------------------------------------------------
+
+# [T4127] "CPP (Canada except QC) 74,600.00 3,500.00 71,100.00 0.0595 4,230.45";
+# base 0.0495 (maximum 3,519.45); first additional 0.0100 (711.00); second
+# additional 0.0400 on earnings from 74,600 to 85,000 (416.00).
+CPP_YMPE = 74_600
+CPP_YAMPE = 85_000
+CPP_BASIC_EXEMPTION = 3_500
+CPP_BASE_RATE = 0.0495
+CPP_FIRST_ADDITIONAL_RATE = 0.01
+CPP_SECOND_ADDITIONAL_RATE = 0.04
+
+# [T4127] "Canada except QC 68,900.00 0.0163 ... 1,123.07"
+EI_MAX_INSURABLE_EARNINGS = 68_900
+EI_RATE = 0.0163
+# [T2204-25] premiums are refunded, not claimed, on insurable earnings of $2,000 or less.
+EI_MIN_INSURABLE_EARNINGS = 2_000
+
+# ---------------------------------------------------------------------------
+# Schedule 9, donations and gifts. Layout from the 2025 Schedule 9 [S9-25].
+# [F] "Only the first $200 of an individual's charitable donation claim is
+# subject to the lowest income tax rate": 14% for 2026 ([R]). The rates above
+# $200 are the 29% and 33% bracket rates ([R]); 33% applies to the part of the
+# claim matching taxable income above the start of the 33% bracket. The 75% of
+# net income limit is from [S9-25] and CRA's line 34900 page.
+# ---------------------------------------------------------------------------
+DONATION_LOW_RATE_LIMIT = 200
+DONATION_RATE_FIRST_200 = FEDERAL_BRACKETS[0][1]
+DONATION_RATE_OVER_200 = 0.29
+DONATION_RATE_TOP = FEDERAL_BRACKETS[-1][1]
+DONATION_TOP_THRESHOLD = FEDERAL_BRACKETS[-1][0]
+DONATION_NET_INCOME_LIMIT = 0.75
+DONATION_CAPITAL_GIFT_RATE = 0.25
+
+# Schedule 11: at most $5,000 of the current year's tuition amount can be
+# transferred ([S11-25] line 21, "maximum $5,000"; not indexed). Re-check
+# against the 2026 schedule.
+TUITION_TRANSFER_MAX = 5_000
+
+# Schedule 3: capital gains inclusion rate. [S3-25] line 23 "Inclusion rate 50%".
+# CRA (January 31, 2025) administers "the currently enacted capital gains
+# inclusion rate of one-half"; the proposed increase to two-thirds from 2026 was
+# cancelled (Department of Finance, September 2026 backgrounder: "cancelling the
+# proposed increase in the capital gains inclusion rate").
+CAPITAL_GAINS_INCLUSION_RATE = 0.5
+
+# ---------------------------------------------------------------------------
+# Schedule 6, Canada workers benefit. Amounts from [I] "Federal Canada Workers
+# Benefit (CWB)" and "CWB disability supplement", 2026 column. The 27% phase-in
+# and 15% (7.5%) phase-out rates are from the 2025 Schedule 6 [S6-25]; re-check
+# against the 2026 schedule.
+# ---------------------------------------------------------------------------
+CWB_MIN_WORKING_INCOME = 3_000
+CWB_RATE = 0.27
+CWB_MAX_SINGLE = 1_665
+CWB_MAX_FAMILY = 2_869
+CWB_THRESHOLD_SINGLE = 27_392
+CWB_THRESHOLD_FAMILY = 31_251
+CWB_REDUCTION_RATE = 0.15
+CWB_SECONDARY_EARNER_EXEMPTION = 16_714
+CWB_DISABILITY_MIN_WORKING_INCOME = 1_150
+CWB_DISABILITY_MAX = 860
+CWB_DISABILITY_THRESHOLD_SINGLE = 38_495
+CWB_DISABILITY_THRESHOLD_FAMILY = 50_377
+CWB_DISABILITY_REDUCTION_RATE_SPOUSE_DTC = 0.075

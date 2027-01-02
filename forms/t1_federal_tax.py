@@ -11,9 +11,11 @@ when the CRA publishes it.
 
 Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
 Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
-or form not built yet (for example Schedule 8, Schedule 9, Schedule 11) are
+or form not built yet (for example Schedule 2) are
 entered by hand for now. Lines 30300 to 30450 come from Schedule 5,
-forms/schedule_5.py.
+forms/schedule_5.py; lines 30800 to 31200 from Schedule 8, forms/schedule_8.py; line 34900
+from Schedule 9, forms/schedule_9.py; line 32300 from Schedule 11,
+forms/schedule_11.py.
 """
 
 from cells import Cell
@@ -66,9 +68,7 @@ def cells(data, situation=None):
         _inp("caregiver_children_count", "30499", "Number of infirm children under 18 you are claiming the Canada caregiver amount for", "dependants"),
         Cell("caregiver_children", "30500", "Canada caregiver amount for infirm children under 18",
              lambda cv: cv("caregiver_children_count") * d.CAREGIVER_AMOUNT_CHILD, flags="o"),
-        _inp("cpp_employment", "30800", "Base CPP or QPP contributions through employment income (Schedule 8)", "employed"),
-        _inp("cpp_self_employment", "31000", "Base CPP or QPP contributions on self-employment income and other earnings (Schedule 8)", "self_employed"),
-        _inp("ei_premiums", "31200", "Employment insurance premiums through employment (boxes 18 and 55 of all T4 slips)", "employed"),
+        # Lines 30800, 31000 and 31200 come from Schedule 8 and Form T2204, forms/schedule_8.py.
         _inp("ei_premiums_self_employment", "31217", "Employment insurance premiums on self-employment and other eligible earnings (Schedule 13)", "self_employed"),
     ]
     out += _capped("volunteer_firefighters", "31220", "Volunteer firefighters' amount",
@@ -87,7 +87,7 @@ def cells(data, situation=None):
     out.append(_inp("adoption_expenses", "31300", "Adoption expenses", "dependants"))
     out += [
         _inp("student_loan_interest", "31900", "Interest paid on your student loans", "tuition"),
-        _inp("tuition_amount", "32300", "Your federal tuition amount (Schedule 11)", "tuition"),
+        # Line 32300 comes from Schedule 11, forms/schedule_11.py.
         _inp("tuition_transferred", "32400", "Tuition amount transferred from a child or grandchild", "dependants"),
         _inp("spouse_transferred", "32600", "Amounts transferred from your spouse or common-law partner (Schedule 2)", "has_spouse"),
     ]
@@ -100,7 +100,10 @@ def cells(data, situation=None):
                       "adoption_expenses", "pension_income_amount", "disability_self",
                       "disability_transferred", "student_loan_interest", "tuition_amount",
                       "tuition_transferred", "spouse_transferred"]
+    before_student_loans = before_medical[:before_medical.index("student_loan_interest")]
     out += [
+        Cell("credits_before_student_loans", "", "Lines 30000 to 31800 (line 101)",
+             _sum(*before_student_loans), flags="o"),
         Cell("credits_before_medical", "", "Credit amounts before medical expenses (line 106)",
              _sum(*before_medical)),
         _inp("medical_expenses", "33099", "Medical expenses for self, spouse or common-law partner and your dependent children under 18", "medical_expenses"),
@@ -115,7 +118,7 @@ def cells(data, situation=None):
         Cell("credit_amounts_at_rate", "33800", "Line 33500 multiplied by the credit rate (%g%%)"
              % (d.NON_REFUNDABLE_CREDIT_RATE * 100),
              lambda cv: credit_value(cv("total_credit_amounts"), d)),
-        _inp("donations_credit", "34900", "Donations and gifts (Schedule 9)", "donations"),
+        # Line 34900 comes from Schedule 9, forms/schedule_9.py.
         # The 2026 Top-Up Tax Credit calculation is not yet published; see docs/SOURCES.md.
         _inp("top_up_credit", "34990", "Top-up tax credit (Federal Worksheet)", "other_items"),
         Cell("non_refundable_credits", "35000", "Total federal non-refundable tax credits",
@@ -146,7 +149,7 @@ def cells(data, situation=None):
                   "labour_sponsored_funds_credit"), flags="o"),
         Cell("federal_tax_after_credits", "41700", "Line 40600 minus line 41600",
              lambda cv: max(0, cv("federal_tax") - cv("federal_tax_credits_part_c"))),
-        _inp("acwb", "41500", "Advanced Canada workers benefit (ACWB) (Schedule 6)", "employed", "self_employed"),
+        # Line 41500 comes from Schedule 6, forms/schedule_6.py.
         _inp("special_taxes", "41800", "Special taxes", "other_items"),
         Cell("net_federal_tax", "42000", "Net federal tax",
              _sum("federal_tax_after_credits", "acwb", "special_taxes")),

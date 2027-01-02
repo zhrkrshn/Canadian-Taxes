@@ -31,13 +31,13 @@ def _in_quebec(s):
 
 # Provinces whose Form 428 is built, and the cell holding its result.
 BUILT_428 = {"ON": "ontario_tax"}
+BUILT_479 = {"ON": "ontario_credits"}
 
 
 def cells(data, situation=None):
     d = data
     province = (situation or {}).get("province")
     out = [
-        _inp("cpp_payable_self_employment", "42100", "CPP contributions payable on self-employment income and other earnings (Schedule 8)", "self_employed"),
         _inp("ei_payable_self_employment", "42120", "Employment insurance premiums payable on self-employment and other eligible earnings (Schedule 13)", "self_employed"),
         Cell("social_benefits_repayment_payable", "42200", "Social benefits repayment (amount from line 23500)",
              lambda cv: cv("social_benefits_repayment"), flags="o"),
@@ -58,10 +58,6 @@ def cells(data, situation=None):
              flags="u"),
         Cell("quebec_abatement", "44000", "Refundable Quebec abatement",
              flags="uo", situation=_in_quebec),
-        _inp("cpp_overpayment", "44800", "CPP or QPP overpayment", "employed", "self_employed"),
-        _inp("ei_overpayment", "45000", "Employment insurance (EI) overpayment", "employed"),
-        _inp("canada_workers_benefit", "45300", "Canada workers benefit (CWB) (Schedule 6)", "employed", "self_employed"),
-        _inp("canada_training_credit", "45350", "Canada training credit (CTC) (Schedule 11)", "tuition"),
         _inp("multigenerational_home_credit", "45355", "Multigenerational home renovation tax credit (MHRTC) (Schedule 12)", "other_items"),
         _inp("itc_refund", "45400", "Refund of investment tax credit (Form T2038(IND))", "other_items"),
         _inp("part_xii2_credit", "45600", "Part XII.2 tax credit (box 38 of all T3 slips and box 209 of all T5013 slips)", "investment_income"),
@@ -74,7 +70,13 @@ def cells(data, situation=None):
         _inp("journalism_credit", "47555", "Canadian journalism labour tax credit (box 236 of all T5013 slips)", "other_items"),
         _inp("fuel_charge_farmers_credit", "47556", "Return of fuel charge proceeds to farmers tax credit (Form T2043)", "self_employed"),
         _inp("instalments", "47600", "Tax paid by instalments", "self_employed", "investment_income", "rental_income", "pension_income", "other_items"),
-        _inp("provincial_credits", "47900", "Provincial or territorial credits (Form 479, if it applies)", "other_items"),
+        # Provinces whose Form 479 is built calculate line 47900; for the others it
+        # is entered by hand for now.
+        Cell("provincial_credits_entered", "", "Line 47900: Provincial or territorial credits (Form 479, if it applies; entered by hand for now)",
+             flags="uo", situation=lambda s: bool(s.get("other_items")) and s.get("province") not in BUILT_479),
+        Cell("provincial_credits", "47900", "Provincial or territorial credits (Form 479)",
+             lambda cv: cv(BUILT_479[province]) if province in BUILT_479 else cv("provincial_credits_entered"),
+             flags="o"),
     ]
     credits = ["income_tax_deducted", "quebec_abatement", "cpp_overpayment", "ei_overpayment",
                "medical_expense_supplement", "canada_workers_benefit", "canada_training_credit",

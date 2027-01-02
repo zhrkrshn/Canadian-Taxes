@@ -4,19 +4,43 @@ A calculator for one Canadian personal income tax return (the T1 Income Tax and
 Benefit Return), in the style of [py1040](https://github.com/b-k/py1040). It targets
 the 2026 tax year.
 
-> **Status:** early setup. The calculation engine and the interview work, and the
-> 2026 federal tax brackets and non-refundable credit amounts are in
-> `tax_data/y2026.py`. The T1 return calculates total, net and taxable income
-> (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
-> `forms/t1_federal_tax.py`, with the Federal Worksheet, `forms/t1_federal_ws.py`, and Schedule 5,
-> `forms/schedule_5.py`). Step 6 (`forms/t1_refund.py`) works
-> out the refund or balance owing. Ontario tax is calculated (Form ON428,
-> `forms/on428.py`, with Worksheet ON428, `forms/on428_ws.py`, and the LIFT credit from Schedule
-> ON428-A, `forms/on428a.py`); for the other provinces and territories, provincial tax
-> (line 42800) is not calculated yet: enter it by hand, or the refund will be
-> too high. Rates and form lines are added form by form, each taken from official Canada
-> Revenue Agency (CRA) and provincial sources and cited in
-> [docs/SOURCES.md](docs/SOURCES.md).
+> **Status:** a complete 2026 return for Ontario residents, for the common
+> situations listed below. Other provinces and territories get the federal
+> return only: enter their provincial tax (line 42800) and credits (line 47900)
+> by hand, or the refund will be too high. The 2026 CRA forms are not yet
+> published, so each form follows the 2025 layout with 2026 figures from
+> official sources; every figure is cited in [docs/SOURCES.md](docs/SOURCES.md),
+> and those that still need a 2026 source are marked to re-check there.
+
+### What is calculated
+
+| Part of the return | Forms | Module |
+| --- | --- | --- |
+| Total, net and taxable income (Steps 2 to 4) | T1, Schedule 3 (capital gains) | `forms/t1.py`, `forms/schedule_3.py` |
+| Federal tax (Step 5) | T1, Federal Worksheet, Schedule 5 (spouse and dependants), Schedule 8 and Form T2204 (CPP and EI), Schedule 9 (donations), Schedule 11 (tuition) | `forms/t1_federal_tax.py`, `forms/t1_federal_ws.py`, `forms/schedule_5.py`, `forms/schedule_8.py`, `forms/schedule_9.py`, `forms/schedule_11.py` |
+| Refund or balance owing (Step 6) | T1, Schedule 6 (Canada workers benefit) | `forms/t1_refund.py`, `forms/schedule_6.py` |
+| Ontario tax | Form ON428, Worksheet ON428, Schedule ON428-A (LIFT) | `forms/on428.py`, `forms/on428_ws.py`, `forms/on428a.py` |
+| Ontario credits | Form ON479, Worksheet ON479, Schedule ON479-A (CARE) | `forms/on479.py` |
+
+### What you still enter by hand
+
+These come from forms this program does not calculate. `inform.py` asks for
+each one, with the form to use:
+
+- Amounts from slips and other forms that are themselves the source: income
+  slips, RRSP and FHSA deductions, child care expenses (Form T778), moving
+  expenses, union dues, instalments, tax deducted.
+- Amounts transferred from a spouse or common-law partner (Schedule 2 and
+  Schedule ON(S2)) and tuition transferred from a child (line 32400): these
+  need the other person's return.
+- Pension income splitting (Form T1032): also needs both returns.
+- Minimum tax (Form T691), tax on split income (Form T1206), foreign tax
+  credits (Forms T2209 and T2036), and unused Ontario tuition from before 2017
+  (Schedule ON(S11)).
+- The federal Top-Up Tax Credit (line 34990): its 2026 calculation is not yet
+  published.
+- Net capital losses of other years (line 25300) and other carryforwards from
+  your notice of assessment.
 
 ## How it works
 
