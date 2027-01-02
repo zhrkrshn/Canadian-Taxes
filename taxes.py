@@ -43,7 +43,7 @@ def build(situation):
     cs.situation = situation
     active = [f for f in forms.load_forms() if f.applies(situation)]
     for f in active:
-        cs.add_form(f.FORM_ID, f.cells(data))
+        cs.add_form(f.FORM_ID, f.cells(data, situation))
     return cs, sorted(active, key=lambda f: f.ORDER)
 
 

@@ -115,7 +115,7 @@ def _names(rows):
     return [r[0] for r in rows]
 
 
-def cells(data):
+def cells(data, situation=None):
     out = []
 
     # Step 2: Total income
