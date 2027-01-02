@@ -72,7 +72,6 @@ def cells(data, situation=None):
              lambda cv: round(max(0, o.AGE_AMOUNT - o.AGE_AMOUNT_REDUCTION_RATE
                                   * max(0, cv("net_income") - o.AGE_AMOUNT_THRESHOLD)), 2)
              if senior else 0, flags="o"),
-        _inp("spouse_net_income", "", "Your spouse's or common-law partner's net income (line 23600 of their return)", "has_spouse"),
         Cell("on_spouse_amount", "58120", "Spouse or common-law partner amount",
              lambda cv: reduced(o.SPOUSE_AMOUNT_BASE, o.SPOUSE_AMOUNT_MAX, "spouse_net_income")(cv)
              if (situation or {}).get("has_spouse") else 0, flags="o"),
@@ -97,7 +96,7 @@ def cells(data, situation=None):
              lambda cv: min(cv("on_adoption_expenses_claimed"),
                             o.ADOPTION_EXPENSES_MAX * max(1, cv("on_adoption_children"))), flags="o"),
         Cell("on_pension_income_amount", "58360", "Pension income amount",
-             lambda cv: min(max(0, cv("pension_income_amount_claimed")), o.PENSION_INCOME_AMOUNT_MAX),
+             lambda cv: min(cv("eligible_pension_income"), o.PENSION_INCOME_AMOUNT_MAX),
              flags="o"),
         Cell("on_student_loan_interest", "58520", "Interest paid on your student loans (line 31900 of your return)",
              lambda cv: cv("student_loan_interest"), flags="o"),

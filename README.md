@@ -8,7 +8,7 @@ the 2026 tax year.
 > 2026 federal tax brackets and non-refundable credit amounts are in
 > `tax_data/y2026.py`. The T1 return calculates total, net and taxable income
 > (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
-> `forms/t1_federal_tax.py`). Step 6 (`forms/t1_refund.py`) works
+> `forms/t1_federal_tax.py`, with the Federal Worksheet, `forms/t1_federal_ws.py`). Step 6 (`forms/t1_refund.py`) works
 > out the refund or balance owing. Ontario tax is calculated (Form ON428,
 > `forms/on428.py`, with Worksheet ON428, `forms/on428_ws.py`, and the LIFT credit from Schedule
 > ON428-A, `forms/on428a.py`); for the other provinces and territories, provincial tax

@@ -142,10 +142,7 @@ def cells(data, situation=None):
                     _sum(*_names(NET_INCOME_DEDUCTIONS))))
     out.append(Cell("net_income_before_adjustments", "23400", "Net income before adjustments",
                     lambda cv: cv("total_income") - cv("net_income_deductions")))
-    # Line 23500 comes from a Federal Worksheet chart that is not built yet.
-    out.append(_inp("social_benefits_repayment", "23500",
-                    "Social benefits repayment (Federal Worksheet; enter 0 unless you had EI, OAS or net federal supplements and a high income)",
-                    "government_benefits", "pension_income"))
+    # Line 23500 is calculated on the Federal Worksheet, forms/t1_federal_ws.py.
     out.append(Cell("net_income", "23600", "Net income",
                     lambda cv: max(0, cv("net_income_before_adjustments") - cv("social_benefits_repayment"))))
 

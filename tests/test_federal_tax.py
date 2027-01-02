@@ -2,6 +2,7 @@ import unittest
 
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
+import forms.t1_federal_ws as ws
 from cells import CellSet
 from tax_data import load
 
@@ -11,10 +12,12 @@ Y = load(2026)
 def run(situation=None, **inputs):
     situation = situation or {"birth_year": 1990}
     cs = CellSet()
-    cs.add_form(t1.FORM_ID, t1.cells(Y, situation))
-    cs.add_form(fed.FORM_ID, fed.cells(Y, situation))
+    for f in (t1, ws, fed):
+        cs.add_form(f.FORM_ID, f.cells(Y, situation))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
+    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
+    assert not not_inputs, "calculated, not entered: %s" % not_inputs
     cs.inputs = inputs
     cs.compute("net_federal_tax")
     return cs.values
@@ -59,23 +62,21 @@ class FederalTaxTest(unittest.TestCase):
         self.assertEqual(v["allowable_medical_expenses"], 0)
 
     def test_caps(self):
-        v = run(home_buyers_claimed=15_000, pension_income_amount_claimed=5_000,
-                volunteer_firefighters_claimed=6_000)
+        v = run(home_buyers_claimed=15_000, volunteer_firefighters_claimed=6_000)
         self.assertEqual(v["home_buyers"], 10_000)
-        self.assertEqual(v["pension_income_amount"], 2_000)
         self.assertEqual(v["volunteer_firefighters"], 6_000)
 
     def test_caregiver_children(self):
         self.assertEqual(run(caregiver_children_count=2)["caregiver_children"], 5_480)
 
     def test_credits_cannot_make_tax_negative(self):
-        v = run(other_income=20_000, dividend_tax_credit=5_000)
+        v = run(other_income=20_000, dividend_credit_on_slips=5_000)
         self.assertEqual(v["basic_federal_tax"], 0)
         self.assertEqual(v["net_federal_tax"], 0)
 
     def test_part_c(self):
         v = run(other_income=100_000, foreign_tax_credit=500,
-                political_contribution_credit=75, special_taxes=10)
+                political_contributions=100, special_taxes=10)
         basic = v["basic_federal_tax"]
         self.assertAlmostEqual(v["federal_tax"], basic - 500)
         self.assertAlmostEqual(v["net_federal_tax"], basic - 500 - 75 + 10)

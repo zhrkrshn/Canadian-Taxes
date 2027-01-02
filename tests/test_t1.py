@@ -1,15 +1,21 @@
 import unittest
 
 import forms.t1 as t1
+import forms.t1_federal_tax as fed
+import forms.t1_federal_ws as ws
 from cells import CellSet
 from tax_data import load
 
 
 def t1_set(**inputs):
     cs = CellSet()
-    cs.add_form(t1.FORM_ID, t1.cells(load(2026)))
+    # Line 23500 comes from the Federal Worksheet, which reads lines of Step 5.
+    for f in (t1, ws, fed):
+        cs.add_form(f.FORM_ID, f.cells(load(2026), {}))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
+    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
+    assert not not_inputs, "calculated, not entered: %s" % not_inputs
     cs.inputs = inputs
     cs.compute(*t1.RESULTS)
     return cs
@@ -21,6 +27,7 @@ class T1Test(unittest.TestCase):
         self.assertEqual(cs.values["taxable_income"], 0)
         for name in cs.cells:
             cs.value(name)
+        self.assertEqual(cs.values["social_benefits_repayment"], 0)
 
     def test_employee(self):
         cs = t1_set(employment_income=70_000, interest_income=500,
@@ -55,7 +62,7 @@ class T1Test(unittest.TestCase):
 
     def test_social_benefits_repayment(self):
         cs = t1_set(employment_income=100_000, ei_benefits=5_000,
-                    social_benefits_repayment=1_500)
+                    ei_benefits_repayment=1_500)
         self.assertEqual(cs.values["net_income"], 103_500)
 
     def test_every_input_has_a_line_or_note(self):
