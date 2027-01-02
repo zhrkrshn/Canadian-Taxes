@@ -8,8 +8,9 @@ the 2026 tax year.
 > 2026 federal tax brackets and non-refundable credit amounts are in
 > `tax_data/y2026.py`. The T1 return calculates total, net and taxable income
 > (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
-> `forms/t1_federal_tax.py`). Provincial tax and the refund or balance owing are
-> not calculated yet. Rates and form lines are added form by form, each taken from official Canada
+> `forms/t1_federal_tax.py`). Step 6 (`forms/t1_refund.py`) works
+> out the refund or balance owing, but provincial or territorial tax (line 42800)
+> is not calculated yet: enter it by hand, or the refund will be too high. Rates and form lines are added form by form, each taken from official Canada
 > Revenue Agency (CRA) and provincial sources and cited in
 > [docs/SOURCES.md](docs/SOURCES.md).
 
