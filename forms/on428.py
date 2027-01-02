@@ -7,9 +7,9 @@ Part C  Ontario tax (to line 42800 of the return)
 Layout and line numbers follow the 2025 ON428 (the 2026 form is not yet
 published); 2026 figures are in tax_data/y2026_on.py. See docs/SOURCES.md.
 
-Entered by hand for now: the Ontario caregiver amount and amounts for other
-dependants (Worksheet ON428), the Ontario dividend tax credit, tax on split
-income, minimum tax amounts, Ontario tuition carried forward (Schedule ON(S11)),
+Lines 58185, 58440, 58480, 58729 and 61520 come from Worksheet ON428,
+forms/on428_ws.py. Entered by hand for now: tax on split income, minimum tax
+amounts, Ontario tuition carried forward (Schedule ON(S11)),
 transfers from a spouse (Schedule ON(S2)), the provincial foreign tax credit
 (Form T2036), and the LIFT credit (Schedule ON428-A).
 """
@@ -82,7 +82,6 @@ def cells(data, situation=None):
              lambda cv: reduced(o.ELIGIBLE_DEPENDANT_BASE, o.ELIGIBLE_DEPENDANT_MAX,
                                 "eligible_dependant_net_income")(cv)
              if cv("claims_eligible_dependant") else 0, flags="o"),
-        _inp("on_caregiver_amount", "58185", "Ontario caregiver amount (Worksheet ON428)", "dependants"),
         Cell("on_cpp_employment", "58240", "CPP or QPP contributions (line 30800 of your return)",
              lambda cv: cv("cpp_employment"), flags="o"),
         Cell("on_cpp_self_employment", "58280", "CPP or QPP contributions (line 31000 of your return)",
@@ -100,9 +99,6 @@ def cells(data, situation=None):
         Cell("on_pension_income_amount", "58360", "Pension income amount",
              lambda cv: min(max(0, cv("pension_income_amount_claimed")), o.PENSION_INCOME_AMOUNT_MAX),
              flags="o"),
-        Cell("on_disability_self", "58440", "Disability amount for self",
-             lambda cv: o.DISABILITY_AMOUNT if cv("disability_self") > 0 else 0, flags="o"),
-        _inp("on_disability_transferred", "58480", "Disability amount transferred from a dependant (Worksheet ON428)", "dependants"),
         Cell("on_student_loan_interest", "58520", "Interest paid on your student loans (line 31900 of your return)",
              lambda cv: cv("student_loan_interest"), flags="o"),
         _inp("on_tuition_carryforward", "58560", "Your unused Ontario tuition and education amounts (Schedule ON(S11))", "tuition"),
@@ -124,7 +120,6 @@ def cells(data, situation=None):
              lambda cv: round(min(o.MEDICAL_EXPENSE_NET_INCOME_CEILING,
                                   max(0, cv("net_income")) * o.MEDICAL_EXPENSE_NET_INCOME_RATE), 2),
              flags="o", situation=lambda s: bool(s.get("medical_expenses"))),
-        _inp("on_medical_other_dependants", "58729", "Allowable amount of medical expenses for other dependants (Worksheet ON428)", "medical_expenses"),
         Cell("on_allowable_medical", "58769", "Allowable medical expenses",
              lambda cv: max(0, cv("on_medical_expenses") - cv("on_medical_floor"))
              + cv("on_medical_other_dependants"), flags="o"),
@@ -146,7 +141,6 @@ def cells(data, situation=None):
         Cell("on_tax_after_credits", "", "Line 51 minus line 52 (line 53)",
              lambda cv: _c(max(0, cv("on_tax_on_taxable_income") - cv("on_non_refundable_credits")))),
         _inp("on_tosi", "61510", "Ontario tax on split income (Form T1206)", "other_items"),
-        _inp("on_dividend_tax_credit", "61520", "Ontario dividend tax credit (Worksheet ON428)", "investment_income"),
         _inp("on_minimum_tax_carryover", "61540", "Ontario minimum tax carryover", "other_items"),
         Cell("on_tax_before_surtax", "", "Ontario tax before surtax (line 61)",
              lambda cv: _c(max(0, cv("on_tax_after_credits") + cv("on_tosi") - cv("on_minimum_tax_carryover")))),

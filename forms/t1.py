@@ -49,6 +49,7 @@ TOTAL_INCOME_INPUTS = [
     ("uccb", "11700", "Universal child care benefit (UCCB) (RC62 slip)", "other_items"),
     ("ei_benefits", "11900", "Employment insurance (EI) and other benefits (box 14 of the T4E slip)", "government_benefits"),
     ("taxable_dividends", "12000", "Taxable amount of dividends from taxable Canadian corporations", "investment_income"),
+    ("taxable_dividends_other", "12010", "Taxable amount of dividends other than eligible dividends (included on line 12000)", "investment_income"),
     ("interest_income", "12100", "Interest and other investment income", "investment_income"),
     ("net_partnership_income", "12200", "Net partnership income (limited or non-active partners only)", "investment_income"),
     ("rdsp_income", "12500", "Registered disability savings plan (RDSP) income (box 131 of the T4A slip)", "other_items"),
@@ -61,6 +62,9 @@ TOTAL_INCOME_INPUTS = [
     ("other_income", "13000", "Other income", "other_items"),
     ("taxable_scholarships", "13010", "Taxable scholarships, fellowships, bursaries and artists' project grants", "tuition", "other_items"),
 ]
+
+# Lines reported for information that are already included in another line.
+INFORMATION_ONLY = {"taxable_dividends_other"}
 
 SELF_EMPLOYMENT_INPUTS = [
     ("net_business_income", "13500", "Net business income"),
@@ -120,8 +124,9 @@ def cells(data, situation=None):
 
     # Step 2: Total income
     out += [_inp(n, line, text, *keys) for n, line, text, *keys in TOTAL_INCOME_INPUTS]
+    # Line 12010 is part of line 12000, so it is not added again.
     out.append(Cell("income_subtotal", "", "Lines 10100 to 13010 (line 21)",
-                    _sum(*_names(TOTAL_INCOME_INPUTS))))
+                    _sum(*[n for n in _names(TOTAL_INCOME_INPUTS) if n not in INFORMATION_ONLY])))
     out += [_inp(n, line, text, "self_employed") for n, line, text in SELF_EMPLOYMENT_INPUTS]
     out.append(Cell("net_self_employment_income", "", "Net self-employment income (line 27)",
                     _sum(*_names(SELF_EMPLOYMENT_INPUTS)), flags="o"))

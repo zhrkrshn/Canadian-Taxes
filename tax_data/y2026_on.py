@@ -79,3 +79,23 @@ LIFT_MAX = 875
 LIFT_INDIVIDUAL_THRESHOLD = 32_500
 LIFT_FAMILY_THRESHOLD = 65_000
 LIFT_REDUCTION_RATE = 0.05
+
+# Worksheet ON428.
+#   [ODTC] Ontario, "Ontario dividend tax credit", rate table (updated 2026-04-27)
+#          https://www.ontario.ca/page/ontario-dividend-tax-credit
+#   [OB]   Ontario, 2026 Budget, Annex: the non-eligible rate falls to 1.9863%
+#          only from January 1, 2027.  https://budget.ontario.ca/2026/annex.html
+# Line 58185, Ontario caregiver amount, per dependant: [OFS] maximum $6,122,
+# reduced by the dependant's net income above $20,944, gone at $27,066.
+CAREGIVER_MAX = 6_122
+CAREGIVER_BASE = 27_066
+# Lines 58440 and 58480, disability supplement for people under 18: [OFS]
+# maximum $6,121, reduced by child and attendant care expenses over $3,585.
+DISABILITY_SUPPLEMENT_MAX = 6_121
+DISABILITY_CARE_EXPENSE_THRESHOLD = 3_585
+# Line 58729, medical expenses for other dependants: [OFS] maximum per dependant.
+MEDICAL_OTHER_DEPENDANT_MAX = 15_846
+# Line 61520, Ontario dividend tax credit, as a share of the taxable amount of
+# dividends: [ODTC] 2020 to 2026, 10.0% eligible and 2.9863% other; [OB].
+DIVIDEND_CREDIT_ELIGIBLE = 0.10
+DIVIDEND_CREDIT_OTHER = 0.029863
