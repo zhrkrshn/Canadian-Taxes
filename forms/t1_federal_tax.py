@@ -9,9 +9,10 @@ version (the 2026 return is not yet published); 2026 amounts and rates come
 from tax_data/y2026.py. See docs/SOURCES.md. Re-check against the 2026 return
 when the CRA publishes it.
 
-Amounts that the return takes from a schedule, form or worksheet not built yet
-(for example Schedule 5, Schedule 8, Schedule 9, Schedule 11, the dividend tax
-credit) are entered by hand for now.
+Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
+Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
+or form not built yet (for example Schedule 5, Schedule 8, Schedule 9,
+Schedule 11) are entered by hand for now.
 """
 
 from cells import Cell
@@ -86,12 +87,7 @@ def cells(data, situation=None):
     out += _capped("home_accessibility", "31285", "Home accessibility expenses",
                    d.HOME_ACCESSIBILITY_EXPENSES_MAX, "other_items")
     out.append(_inp("adoption_expenses", "31300", "Adoption expenses", "dependants"))
-    out += _capped("pension_income_amount", "31400", "Pension income amount (Federal Worksheet)",
-                   d.PENSION_INCOME_AMOUNT_MAX, "pension_income")
-    out += _capped("disability_self", "31600", "Disability amount for self (if approved for the disability tax credit)",
-                   d.DISABILITY_AMOUNT, "other_items")
     out += [
-        _inp("disability_transferred", "31800", "Disability amount transferred from a dependant (Federal Worksheet)", "dependants"),
         _inp("student_loan_interest", "31900", "Interest paid on your student loans", "tuition"),
         _inp("tuition_amount", "32300", "Your federal tuition amount (Schedule 11)", "tuition"),
         _inp("tuition_transferred", "32400", "Tuition amount transferred from a child or grandchild", "dependants"),
@@ -113,7 +109,6 @@ def cells(data, situation=None):
         Cell("medical_expense_floor", "", "Lesser of the ceiling and 3% of line 23600 (line 109)",
              lambda cv: medical_expense_floor(cv("net_income"), d), flags="o",
              situation=lambda s: bool(s.get("medical_expenses"))),
-        _inp("medical_expenses_other_dependants", "33199", "Allowable amount of medical expenses for other dependants (Federal Worksheet)", "medical_expenses"),
         Cell("allowable_medical_expenses", "33200", "Allowable medical expenses",
              lambda cv: max(0, cv("medical_expenses") - cv("medical_expense_floor"))
              + cv("medical_expenses_other_dependants"), flags="o"),
@@ -134,7 +129,6 @@ def cells(data, situation=None):
         _inp("tosi", "40424", "Federal tax on split income (Form T1206)", "other_items"),
         Cell("federal_tax_before_credits", "40400", "Federal tax on taxable income plus tax on split income",
              _sum("federal_tax_on_taxable_income", "tosi")),
-        _inp("dividend_tax_credit", "40425", "Federal dividend tax credit (Federal Worksheet)", "investment_income"),
         _inp("minimum_tax_carryover", "40427", "Minimum tax carryover (Form T691)", "other_items"),
         Cell("basic_federal_tax", "42900", "Basic federal tax",
              lambda cv: max(0, cv("federal_tax_before_credits") - cv("non_refundable_credits")
@@ -147,7 +141,6 @@ def cells(data, situation=None):
              lambda cv: max(0, cv("basic_federal_tax") + cv("foreign_income_surtax")
                             - cv("foreign_tax_credit") + cv("itc_recapture")
                             - cv("logging_tax_credit"))),
-        _inp("political_contribution_credit", "41000", "Federal political contribution tax credit (Federal Worksheet)", "donations"),
         _inp("investment_tax_credit", "41200", "Investment tax credit (Form T2038(IND))", "other_items"),
         _inp("labour_sponsored_funds_credit", "41400", "Labour-sponsored funds tax credit: allowable credit", "other_items"),
         Cell("federal_tax_credits_part_c", "41600", "Total of lines 41000, 41200 and 41400",

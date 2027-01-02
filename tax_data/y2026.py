@@ -33,7 +33,8 @@ FEDERAL_BRACKETS = [
 #        Marginal Personal Income Tax Rate on Non-Refundable Tax Credits" (June 2026)
 #        https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html
 #   [W25] CRA, 5000-D1 Federal Worksheet, 2025 (the 2026 version is not yet
-#        published). Used only for how a calculation is laid out, never for amounts.
+#        published). Used for how a calculation is laid out, and for a figure only
+#        where no 2026 source was found; each such figure is marked to re-check.
 # ---------------------------------------------------------------------------
 
 # Rate applied to the total of the credit amounts. [F]: "The credit rate applied to
@@ -92,3 +93,25 @@ SEARCH_AND_RESCUE_VOLUNTEERS_AMOUNT = 6_000    # line 31240
 # (5000-R, line 161). No 2026 source found yet; re-check against the 2026 return.
 EDUCATOR_SUPPLY_EXPENSES_MAX = 1_000
 EDUCATOR_SUPPLY_CREDIT_RATE = 0.25
+
+
+# ---------------------------------------------------------------------------
+# Federal Worksheet (5000-D1)
+# ---------------------------------------------------------------------------
+
+# Lines 31600 and 31800, disability supplement for people under 18: maximum
+# DISABILITY_SUPPLEMENT_CHILD, reduced by child care and attendant care expenses
+# over DISABILITY_CARE_EXPENSE_THRESHOLD (both above, from [I]).
+
+# Line 40425, federal dividend tax credit for dividends not shown on a slip,
+# as a share of the taxable amount. From [W25] line 40425 (the same rates appear
+# in CRA's 2019 guide). No 2026 source yet; re-check against the 2026 worksheet.
+DIVIDEND_CREDIT_ELIGIBLE = 0.150198
+DIVIDEND_CREDIT_OTHER = 0.090301
+
+# Line 41000, federal political contribution tax credit: 75% of the first $400,
+# 50% of the next $350, 33.33% of the rest, maximum $650 (reached at $1,275).
+# From [W25] line 41000; re-check against the 2026 worksheet.
+POLITICAL_CONTRIBUTION_TIERS = [(0, 0.75), (400, 0.50), (750, 0.3333)]
+POLITICAL_CONTRIBUTION_CREDIT_MAX = 650
+POLITICAL_CONTRIBUTION_FOR_MAX = 1_275

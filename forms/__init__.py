@@ -18,6 +18,7 @@ import importlib
 
 FORM_MODULES = [
     "t1",              # T1 Income Tax and Benefit Return (5000-R), Steps 2 to 4
+    "t1_federal_ws",   # Federal Worksheet
     "t1_federal_tax",  # T1 Step 5: Federal tax
     "t1_refund",       # T1 Step 6: Refund or balance owing
     "on428_ws",        # Worksheet ON428

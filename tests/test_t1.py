@@ -10,6 +10,8 @@ def t1_set(**inputs):
     cs.add_form(t1.FORM_ID, t1.cells(load(2026)))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
+    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
+    assert not not_inputs, "calculated, not entered: %s" % not_inputs
     cs.inputs = inputs
     cs.compute(*t1.RESULTS)
     return cs

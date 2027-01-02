@@ -97,7 +97,7 @@ def cells(data, situation=None):
              lambda cv: min(cv("on_adoption_expenses_claimed"),
                             o.ADOPTION_EXPENSES_MAX * max(1, cv("on_adoption_children"))), flags="o"),
         Cell("on_pension_income_amount", "58360", "Pension income amount",
-             lambda cv: min(max(0, cv("pension_income_amount_claimed")), o.PENSION_INCOME_AMOUNT_MAX),
+             lambda cv: min(cv("eligible_pension_income"), o.PENSION_INCOME_AMOUNT_MAX),
              flags="o"),
         Cell("on_student_loan_interest", "58520", "Interest paid on your student loans (line 31900 of your return)",
              lambda cv: cv("student_loan_interest"), flags="o"),

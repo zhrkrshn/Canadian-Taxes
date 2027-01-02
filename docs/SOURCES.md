@@ -33,17 +33,25 @@ figures are added.
 | 2026 Ontario dividend tax credit rates (10.0% eligible, 2.9863% other) | Ontario, [Ontario dividend tax credit](https://www.ontario.ca/page/ontario-dividend-tax-credit) (updated 2026-04-27); [2026 Ontario Budget, Annex](https://budget.ontario.ca/2026/annex.html) (other-dividend rate changes only from 2027) | 2027-01-02 | `tax_data/y2026_on.py` |
 | Worksheet ON428 layout (lines 58185, 58440, 58480, 58729, 61520) | CRA, [Worksheet ON428 (5006-D), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-d.html) e-text (2026 not yet published) | 2027-01-02 | `forms/on428_ws.py` |
 | ON428 layout and line numbers | CRA, [Form ON428 (5006-C), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html) e-text (2026 not yet published) | 2027-01-02 | `forms/on428.py` |
+| Federal Worksheet lines 31400, 31600, 31800, 33199, 40425 and 41000: layout; dividend tax credit rates for dividends without a slip (15.0198%, 9.0301%); political contribution credit tiers (75%, 50%, 33.33%, maximum $650) | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-02 | `forms/t1_federal_ws.py`, `tax_data/y2026.py` |
+| 2026 disability amount ($10,341), supplement for under 18 ($6,032) and care expense threshold ($3,533) | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
 
 ## Open items
 
 - Re-check the 15% age amount reduction rate and the basic personal amount
   calculation against the 2026 Federal Worksheet (5000-D1) when it is published.
-- Step 5 lines entered by hand until their schedules or worksheets are built:
+- Step 5 lines entered by hand until their schedules or forms are built:
   Schedule 5 (spouse, dependant and caregiver amounts), Schedule 8 (CPP),
-  EI premiums, Schedule 9 (donations), Schedule 11 (tuition), the pension income
-  amount, the dividend tax credit, the political contribution credit and other
-  Part C credits.
+  EI premiums, Schedule 9 (donations), Schedule 11 (tuition), and the Part C
+  credits other than the dividend and political contribution credits.
+- Re-check the federal dividend tax credit rates and the political contribution
+  tiers against the 2026 Federal Worksheet when it is published.
+- The pension income amount does not yet handle pension splitting (Form T1032).
+- The Federal Worksheet handles up to three other dependants for line 33199 and
+  one dependant for the line 31800 disability transfer.
+- Still to build from the Federal Worksheet: line 23500 (social benefits
+  repayment) and line 45200 (refundable medical expense supplement).
 - Step 6 lines entered by hand until their forms are built: provincial or
   territorial tax (line 42800, Form 428), Schedule 8 and 13 amounts payable, the
   refundable medical expense supplement, the Canada workers benefit (Schedule 6),

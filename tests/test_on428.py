@@ -5,6 +5,7 @@ import forms.on428a as on428a
 import forms.on428_ws as on428_ws
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
+import forms.t1_federal_ws as ws
 import forms.t1_refund as step6
 from cells import CellSet
 from tax_data import load, load_province
@@ -17,10 +18,12 @@ def run(situation=None, **inputs):
     situation = {"birth_year": 1990, "province": "ON", **(situation or {})}
     cs = CellSet()
     cs.situation = situation
-    for f in (t1, fed, step6, on428_ws, on428a, on428):
+    for f in (t1, ws, fed, step6, on428_ws, on428a, on428):
         cs.add_form(f.FORM_ID, f.cells(Y, situation))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
+    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
+    assert not not_inputs, "calculated, not entered: %s" % not_inputs
     cs.inputs = inputs
     cs.compute("ontario_tax", *step6.RESULTS)
     return cs.values

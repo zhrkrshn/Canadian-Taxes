@@ -71,45 +71,39 @@ def cells(data, situation=None):
     # Line 58440: Disability amount for self
     under_18 = _under_18(situation, o.YEAR)
     out += [
-        _input("on_disability_care_expenses_self",
-               "Line 58440: total child care and attendant care expenses for you, claimed by you or another person (under 18 only)",
-               lambda s: under_18 and bool(s.get("other_items"))),
         Cell("on_disability_self", "58440", "Disability amount for self",
              lambda cv: disability_amount(o.DISABILITY_AMOUNT, o.DISABILITY_SUPPLEMENT_MAX,
                                           o.DISABILITY_CARE_EXPENSE_THRESHOLD,
-                                          cv("on_disability_care_expenses_self"), under_18)
+                                          cv("disability_care_expenses_self"), under_18)
              if cv("disability_self") > 0 else 0, flags="o"),
     ]
 
     # Line 58480: Disability amount transferred from a dependant
     out += [
-        _input("on_disability_dep_claim", "Line 58480: enter 1 if you claim a disability amount transferred from a dependant, otherwise 0", dependants),
-        _input("on_disability_dep_under_18", "Line 58480: enter 1 if the dependant was under 18 at the end of the year, otherwise 0", dependants),
-        _input("on_disability_dep_care_expenses", "Line 58480: child care and attendant care expenses for the dependant, claimed by you or another person", dependants),
+        # The claim, age, care expenses and taxable income are the ones entered
+        # for line 31800 on the Federal Worksheet.
         _input("on_disability_dep_line_28", "Line 58480: amount from line 28 of the dependant's Form ON428", dependants),
-        _input("on_disability_dep_taxable_income", "Line 58480: dependant's taxable income (line 26000 of their return)", dependants),
         Cell("on_disability_dep_amount", "", "Disability amount for the dependant (line 7)",
              lambda cv: disability_amount(o.DISABILITY_AMOUNT, o.DISABILITY_SUPPLEMENT_MAX,
                                           o.DISABILITY_CARE_EXPENSE_THRESHOLD,
-                                          cv("on_disability_dep_care_expenses"),
-                                          bool(cv("on_disability_dep_under_18"))), flags="o"),
+                                          cv("disability_dep_care_expenses"),
+                                          bool(cv("disability_dep_under_18"))), flags="o"),
         Cell("on_disability_transferred", "58480", "Disability amount transferred from a dependant",
-             lambda cv: 0 if not cv("on_disability_dep_claim") else min(
+             lambda cv: 0 if not cv("disability_dep_claim") else min(
                  cv("on_disability_dep_amount"),
                  max(0, cv("on_disability_dep_amount") + cv("on_disability_dep_line_28")
-                     - cv("on_disability_dep_taxable_income"))), flags="o"),
+                     - cv("disability_dep_taxable_income"))), flags="o"),
     ]
 
     # Line 58729: Medical expenses for other dependants
-    medical = _has("medical_expenses", "dependants")
+    # The expenses and net income are the ones entered for line 33199 on the
+    # Federal Worksheet.
     for i in range(1, MAX_DEPENDANTS + 1):
         out += [
-            _input("on_medical_dep%d_expenses" % i, "Line 58729: medical expenses for other dependant %d" % i, medical),
-            _input("on_medical_dep%d_net_income" % i, "Line 58729: other dependant %d's net income (line 23600 of their return)" % i, medical),
             Cell("on_medical_dep%d" % i, "", "Allowable medical expenses for other dependant %d" % i,
-                 lambda cv, i=i: min(o.MEDICAL_OTHER_DEPENDANT_MAX, max(0, cv("on_medical_dep%d_expenses" % i) - round(
+                 lambda cv, i=i: min(o.MEDICAL_OTHER_DEPENDANT_MAX, max(0, cv("medical_dep%d_expenses" % i) - round(
                      min(o.MEDICAL_EXPENSE_NET_INCOME_CEILING,
-                         max(0, cv("on_medical_dep%d_net_income" % i)) * o.MEDICAL_EXPENSE_NET_INCOME_RATE), 2))),
+                         max(0, cv("medical_dep%d_net_income" % i)) * o.MEDICAL_EXPENSE_NET_INCOME_RATE), 2))),
                  flags="o"),
         ]
     out.append(Cell("on_medical_other_dependants", "58729", "Allowable amount of medical expenses for other dependants",

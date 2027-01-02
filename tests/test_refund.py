@@ -2,6 +2,7 @@ import unittest
 
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
+import forms.t1_federal_ws as ws
 import forms.t1_refund as step6
 from cells import CellSet
 from tax_data import load
@@ -13,10 +14,12 @@ def run(situation=None, **inputs):
     situation = situation or {"birth_year": 1990, "province": "NS"}
     cs = CellSet()
     cs.situation = situation
-    for f in (t1, fed, step6):
+    for f in (t1, ws, fed, step6):
         cs.add_form(f.FORM_ID, f.cells(Y, situation))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
+    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
+    assert not not_inputs, "calculated, not entered: %s" % not_inputs
     cs.inputs = inputs
     cs.compute(*step6.RESULTS)
     return cs
