@@ -170,3 +170,8 @@ DONATION_RATE_TOP = FEDERAL_BRACKETS[-1][1]
 DONATION_TOP_THRESHOLD = FEDERAL_BRACKETS[-1][0]
 DONATION_NET_INCOME_LIMIT = 0.75
 DONATION_CAPITAL_GIFT_RATE = 0.25
+
+# Schedule 11: at most $5,000 of the current year's tuition amount can be
+# transferred ([S11-25] line 21, "maximum $5,000"; not indexed). Re-check
+# against the 2026 schedule.
+TUITION_TRANSFER_MAX = 5_000

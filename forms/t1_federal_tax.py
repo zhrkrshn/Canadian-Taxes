@@ -11,10 +11,11 @@ when the CRA publishes it.
 
 Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
 Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
-or form not built yet (for example Schedule 11) are
+or form not built yet (for example Schedule 2) are
 entered by hand for now. Lines 30300 to 30450 come from Schedule 5,
 forms/schedule_5.py; lines 30800 to 31200 from Schedule 8, forms/schedule_8.py; line 34900
-from Schedule 9, forms/schedule_9.py.
+from Schedule 9, forms/schedule_9.py; line 32300 from Schedule 11,
+forms/schedule_11.py.
 """
 
 from cells import Cell
@@ -86,7 +87,7 @@ def cells(data, situation=None):
     out.append(_inp("adoption_expenses", "31300", "Adoption expenses", "dependants"))
     out += [
         _inp("student_loan_interest", "31900", "Interest paid on your student loans", "tuition"),
-        _inp("tuition_amount", "32300", "Your federal tuition amount (Schedule 11)", "tuition"),
+        # Line 32300 comes from Schedule 11, forms/schedule_11.py.
         _inp("tuition_transferred", "32400", "Tuition amount transferred from a child or grandchild", "dependants"),
         _inp("spouse_transferred", "32600", "Amounts transferred from your spouse or common-law partner (Schedule 2)", "has_spouse"),
     ]
@@ -99,7 +100,10 @@ def cells(data, situation=None):
                       "adoption_expenses", "pension_income_amount", "disability_self",
                       "disability_transferred", "student_loan_interest", "tuition_amount",
                       "tuition_transferred", "spouse_transferred"]
+    before_student_loans = before_medical[:before_medical.index("student_loan_interest")]
     out += [
+        Cell("credits_before_student_loans", "", "Lines 30000 to 31800 (line 101)",
+             _sum(*before_student_loans), flags="o"),
         Cell("credits_before_medical", "", "Credit amounts before medical expenses (line 106)",
              _sum(*before_medical)),
         _inp("medical_expenses", "33099", "Medical expenses for self, spouse or common-law partner and your dependent children under 18", "medical_expenses"),
