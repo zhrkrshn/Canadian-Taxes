@@ -37,6 +37,8 @@ figures are added.
 | 2026 OAS repayment threshold ($95,323); refundable medical expense supplement maximum ($1,534), minimum earnings ($4,478) and family income threshold ($33,960) | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py` |
 | Lines 23500 and 45200: layout; OAS repayment rate (15%); supplement rates (25%, 5%) | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-02 | `forms/t1_federal_ws.py`, `tax_data/y2026.py` |
 | 2026 disability amount ($10,341), supplement for under 18 ($6,032) and care expense threshold ($3,533) | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py` |
+| Schedule 5 (lines 30300, 30400, 30425, 30450): layout and rules (claimant's basic personal amount plus the caregiver amount, minus the spouse's or dependant's net income; caregiver base = threshold + maximum) | CRA, [Schedule 5 (5000-S5), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-s5.html) e-text (2026 not yet published) | 2027-01-02 | `forms/schedule_5.py` |
+| 2026 Canada caregiver amounts ($2,740; $8,773 above $20,601) and the spouse and eligible dependant maximums used to check Schedule 5 | CRA, [Indexation adjustment for personal income tax and benefit amounts](https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html) | 2027-01-01 | `tax_data/y2026.py`, `tests/test_schedule_5.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
 
 ## Open items
@@ -44,11 +46,14 @@ figures are added.
 - Re-check the 15% age amount reduction rate and the basic personal amount
   calculation against the 2026 Federal Worksheet (5000-D1) when it is published.
 - Step 5 lines entered by hand until their schedules or forms are built:
-  Schedule 5 (spouse, dependant and caregiver amounts), Schedule 8 (CPP),
+  Schedule 8 (CPP),
   EI premiums, Schedule 9 (donations), Schedule 11 (tuition), and the Part C
   credits other than the dividend and political contribution credits.
 - Re-check the federal dividend tax credit rates and the political contribution
   tiers against the 2026 Federal Worksheet when it is published.
+- Schedule 5 calculates the amounts you say you are claiming; whether you may
+  claim each one (for example, one line 30400 claim per household) follows the
+  schedule's conditions. It handles up to three dependants on line 30450.
 - The pension income amount does not yet handle pension splitting (Form T1032).
 - The Federal Worksheet handles up to three other dependants for line 33199 and
   one dependant for the line 31800 disability transfer.

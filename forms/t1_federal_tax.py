@@ -11,8 +11,9 @@ when the CRA publishes it.
 
 Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
 Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
-or form not built yet (for example Schedule 5, Schedule 8, Schedule 9,
-Schedule 11) are entered by hand for now.
+or form not built yet (for example Schedule 8, Schedule 9, Schedule 11) are
+entered by hand for now. Lines 30300 to 30450 come from Schedule 5,
+forms/schedule_5.py.
 """
 
 from cells import Cell
@@ -61,10 +62,7 @@ def cells(data, situation=None):
              lambda cv: basic_personal_amount(cv("net_income"), d)),
         Cell("age_amount", "30100", "Age amount (65 or older at the end of the year)",
              lambda cv: age_amount(cv("net_income"), d) if is_senior else 0, flags="o"),
-        _inp("spouse_amount", "30300", "Spouse or common-law partner amount (Schedule 5)", "has_spouse"),
-        _inp("eligible_dependant_amount", "30400", "Amount for an eligible dependant (Schedule 5)", "dependants"),
-        _inp("caregiver_spouse_or_dependant", "30425", "Canada caregiver amount for spouse or common-law partner, or eligible dependant age 18 or older (Schedule 5)", "has_spouse", "dependants"),
-        _inp("caregiver_other_infirm", "30450", "Canada caregiver amount for other infirm dependants age 18 or older (Schedule 5)", "dependants"),
+        # Lines 30300 to 30450 come from Schedule 5, forms/schedule_5.py.
         _inp("caregiver_children_count", "30499", "Number of infirm children under 18 you are claiming the Canada caregiver amount for", "dependants"),
         Cell("caregiver_children", "30500", "Canada caregiver amount for infirm children under 18",
              lambda cv: cv("caregiver_children_count") * d.CAREGIVER_AMOUNT_CHILD, flags="o"),

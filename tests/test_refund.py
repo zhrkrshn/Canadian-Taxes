@@ -2,6 +2,7 @@ import unittest
 
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
+import forms.schedule_5 as s5
 import forms.t1_federal_ws as ws
 import forms.t1_refund as step6
 from cells import CellSet
@@ -14,7 +15,7 @@ def run(situation=None, **inputs):
     situation = situation or {"birth_year": 1990, "province": "NS"}
     cs = CellSet()
     cs.situation = situation
-    for f in (t1, ws, fed, step6):
+    for f in (t1, s5, ws, fed, step6):
         cs.add_form(f.FORM_ID, f.cells(Y, situation))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
