@@ -18,6 +18,7 @@ import importlib
 
 FORM_MODULES = [
     "t1",              # T1 Income Tax and Benefit Return (5000-R), Steps 2 to 4
+    "schedule_3",      # Schedule 3, capital gains
     "schedule_5",      # Schedule 5, spouse and dependant amounts
     "schedule_8",      # Schedule 8 (CPP) and Form T2204 (EI overpayment)
     "schedule_9",      # Schedule 9, donations and gifts

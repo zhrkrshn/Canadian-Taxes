@@ -175,3 +175,10 @@ DONATION_CAPITAL_GIFT_RATE = 0.25
 # transferred ([S11-25] line 21, "maximum $5,000"; not indexed). Re-check
 # against the 2026 schedule.
 TUITION_TRANSFER_MAX = 5_000
+
+# Schedule 3: capital gains inclusion rate. [S3-25] line 23 "Inclusion rate 50%".
+# CRA (January 31, 2025) administers "the currently enacted capital gains
+# inclusion rate of one-half"; the proposed increase to two-thirds from 2026 was
+# cancelled (Department of Finance, September 2026 backgrounder: "cancelling the
+# proposed increase in the capital gains inclusion rate").
+CAPITAL_GAINS_INCLUSION_RATE = 0.5

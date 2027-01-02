@@ -7,7 +7,8 @@ the 2026 tax year.
 > **Status:** early setup. The calculation engine and the interview work, and the
 > 2026 federal tax brackets and non-refundable credit amounts are in
 > `tax_data/y2026.py`. The T1 return calculates total, net and taxable income
-> (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
+> (Steps 2 to 4, `forms/t1.py`, with capital gains from Schedule 3,
+> `forms/schedule_3.py`) and net federal tax (Step 5,
 > `forms/t1_federal_tax.py`, with the Federal Worksheet, `forms/t1_federal_ws.py`, Schedule 5,
 > `forms/schedule_5.py`, Schedule 8 with Form T2204, `forms/schedule_8.py`, Schedule 9,
 > `forms/schedule_9.py`, and Schedule 11, `forms/schedule_11.py`). Step 6 (`forms/t1_refund.py`) works

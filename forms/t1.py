@@ -101,7 +101,8 @@ NET_INCOME_DEDUCTIONS = [
     ("other_deductions", "23200", "Other deductions", "other_items"),
 ]
 
-FROM_SCHEDULE_8 = {"cpp_self_employment_deduction", "cpp_enhanced_deduction"}
+# Lines calculated on a schedule: 12700 (Schedule 3), 22200 and 22215 (Schedule 8).
+FROM_SCHEDULES = {"taxable_capital_gains", "cpp_self_employment_deduction", "cpp_enhanced_deduction"}
 
 TAXABLE_INCOME_DEDUCTIONS = [
     ("armed_forces_police_deduction", "24400", "Canadian Armed Forces personnel and police deduction (box 43 of all T4 slips)", "employed"),
@@ -125,7 +126,9 @@ def cells(data, situation=None):
     out = []
 
     # Step 2: Total income
-    out += [_inp(n, line, text, *keys) for n, line, text, *keys in TOTAL_INCOME_INPUTS]
+    # Line 12700 comes from Schedule 3, forms/schedule_3.py.
+    out += [_inp(n, line, text, *keys) for n, line, text, *keys in TOTAL_INCOME_INPUTS
+            if n not in FROM_SCHEDULES]
     # Line 12010 is part of line 12000, so it is not added again.
     out.append(Cell("income_subtotal", "", "Lines 10100 to 13010 (line 21)",
                     _sum(*[n for n in _names(TOTAL_INCOME_INPUTS) if n not in INFORMATION_ONLY])))
@@ -141,7 +144,7 @@ def cells(data, situation=None):
     # Step 3: Net income
     # Lines 22200 and 22215 come from Schedule 8, forms/schedule_8.py.
     out += [_inp(n, line, text, *keys) for n, line, text, *keys in NET_INCOME_DEDUCTIONS
-            if n not in FROM_SCHEDULE_8]
+            if n not in FROM_SCHEDULES]
     out.append(Cell("net_income_deductions", "23300", "Total deductions from total income",
                     _sum(*_names(NET_INCOME_DEDUCTIONS))))
     out.append(Cell("net_income_before_adjustments", "23400", "Net income before adjustments",
