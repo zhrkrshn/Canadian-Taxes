@@ -68,3 +68,14 @@ HEALTH_PREMIUM = [
     (72_000, 600, 0.25, 750),
     (200_000, 750, 0.25, 900),
 ]
+
+# Low-income individuals and families tax (LIFT) credit, Schedule ON428-A.
+# [OFS]: "5.05 per cent of their employment income, to a maximum of $875. The
+# amount claimed is reduced by 5 per cent of the greater of adjusted individual
+# net income over $32,500, and adjusted family net income over $65,000."
+# Same figures as the 2025 Schedule ON428-A.
+LIFT_RATE = 0.0505
+LIFT_MAX = 875
+LIFT_INDIVIDUAL_THRESHOLD = 32_500
+LIFT_FAMILY_THRESHOLD = 65_000
+LIFT_REDUCTION_RATE = 0.05

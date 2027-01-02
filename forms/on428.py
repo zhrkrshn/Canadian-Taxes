@@ -167,14 +167,13 @@ def cells(data, situation=None):
         Cell("on_tax_after_reduction", "", "Ontario tax after the reduction and foreign tax credit (line 83)",
              lambda cv: _c(max(0, max(0, cv("on_tax_before_reduction") - cv("on_tax_reduction"))
                                - cv("on_foreign_tax_credit")))),
-        _inp("lift_credit", "62140", "Low-income individuals and families tax (LIFT) credit (Schedule ON428-A)", "employed"),
         _inp("farmer_food_donations", "62150", "Qualifying donations of agricultural products to community food programs", "self_employed"),
         Cell("farmer_food_donation_credit", "", "Community food program donation tax credit for farmers (line 87)",
              lambda cv: round(cv("farmer_food_donations") * o.FARMER_FOOD_DONATION_RATE, 2), flags="o"),
         Cell("on_health_premium", "", "Ontario health premium (line 89)",
              lambda cv: health_premium(cv("taxable_income"), o.HEALTH_PREMIUM)),
         Cell("ontario_tax", "", "Ontario tax (line 90; carried to line 42800 of your return)",
-             lambda cv: round(max(0, cv("on_tax_after_reduction") - cv("lift_credit")
+             lambda cv: round(max(0, cv("on_tax_after_reduction") - cv("lift_credit")  # ON428-A
                                   - cv("farmer_food_donation_credit"))
                               + cv("on_health_premium"), 2)),
     ]

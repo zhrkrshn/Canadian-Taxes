@@ -1,6 +1,7 @@
 import unittest
 
 import forms.on428 as on428
+import forms.on428a as on428a
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
 import forms.t1_refund as step6
@@ -15,7 +16,7 @@ def run(situation=None, **inputs):
     situation = {"birth_year": 1990, "province": "ON", **(situation or {})}
     cs = CellSet()
     cs.situation = situation
-    for f in (t1, fed, step6, on428):
+    for f in (t1, fed, step6, on428a, on428):
         cs.add_form(f.FORM_ID, f.cells(Y, situation))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
@@ -108,6 +109,11 @@ class OntarioReturnTest(unittest.TestCase):
     def test_donations(self):
         v = run({"donations": True}, other_income=80_000, eligible_donations=1_200)
         self.assertEqual(v["on_donations_credit"], round(200 * 0.0505 + 1_000 * 0.1116, 2))
+
+    def test_lift_reduces_ontario_tax(self):
+        v = run(employment_income=20_000)
+        self.assertEqual(v["lift_credit"], 875)
+        self.assertEqual(v["ontario_tax"], 0)
 
     def test_not_used_outside_ontario(self):
         self.assertFalse(on428.applies({"province": "BC"}))
