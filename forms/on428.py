@@ -75,8 +75,7 @@ def cells(data, situation=None):
         Cell("on_spouse_amount", "58120", "Spouse or common-law partner amount",
              lambda cv: reduced(o.SPOUSE_AMOUNT_BASE, o.SPOUSE_AMOUNT_MAX, "spouse_net_income")(cv)
              if (situation or {}).get("has_spouse") else 0, flags="o"),
-        _inp("claims_eligible_dependant", "", "Enter 1 if you claim the amount for an eligible dependant, otherwise 0", "dependants"),
-        _inp("eligible_dependant_net_income", "", "Your eligible dependant's net income (line 23600 of their return)", "dependants"),
+        # The eligible dependant claim and net income are entered on Schedule 5.
         Cell("on_eligible_dependant_amount", "58160", "Amount for an eligible dependant",
              lambda cv: reduced(o.ELIGIBLE_DEPENDANT_BASE, o.ELIGIBLE_DEPENDANT_MAX,
                                 "eligible_dependant_net_income")(cv)

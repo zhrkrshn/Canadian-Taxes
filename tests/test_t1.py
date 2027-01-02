@@ -2,6 +2,7 @@ import unittest
 
 import forms.t1 as t1
 import forms.t1_federal_tax as fed
+import forms.schedule_5 as s5
 import forms.t1_federal_ws as ws
 from cells import CellSet
 from tax_data import load
@@ -10,7 +11,7 @@ from tax_data import load
 def t1_set(**inputs):
     cs = CellSet()
     # Line 23500 comes from the Federal Worksheet, which reads lines of Step 5.
-    for f in (t1, ws, fed):
+    for f in (t1, s5, ws, fed):
         cs.add_form(f.FORM_ID, f.cells(load(2026), {}))
     unknown = set(inputs) - set(cs.cells)
     assert not unknown, unknown
