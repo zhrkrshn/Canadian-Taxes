@@ -31,6 +31,7 @@ def _in_quebec(s):
 
 # Provinces whose Form 428 is built, and the cell holding its result.
 BUILT_428 = {"ON": "ontario_tax"}
+BUILT_479 = {"ON": "ontario_credits"}
 
 
 def cells(data, situation=None):
@@ -69,7 +70,13 @@ def cells(data, situation=None):
         _inp("journalism_credit", "47555", "Canadian journalism labour tax credit (box 236 of all T5013 slips)", "other_items"),
         _inp("fuel_charge_farmers_credit", "47556", "Return of fuel charge proceeds to farmers tax credit (Form T2043)", "self_employed"),
         _inp("instalments", "47600", "Tax paid by instalments", "self_employed", "investment_income", "rental_income", "pension_income", "other_items"),
-        _inp("provincial_credits", "47900", "Provincial or territorial credits (Form 479, if it applies)", "other_items"),
+        # Provinces whose Form 479 is built calculate line 47900; for the others it
+        # is entered by hand for now.
+        Cell("provincial_credits_entered", "", "Line 47900: Provincial or territorial credits (Form 479, if it applies; entered by hand for now)",
+             flags="uo", situation=lambda s: bool(s.get("other_items")) and s.get("province") not in BUILT_479),
+        Cell("provincial_credits", "47900", "Provincial or territorial credits (Form 479)",
+             lambda cv: cv(BUILT_479[province]) if province in BUILT_479 else cv("provincial_credits_entered"),
+             flags="o"),
     ]
     credits = ["income_tax_deducted", "quebec_abatement", "cpp_overpayment", "ei_overpayment",
                "medical_expense_supplement", "canada_workers_benefit", "canada_training_credit",

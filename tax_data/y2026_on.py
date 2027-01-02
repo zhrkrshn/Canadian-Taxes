@@ -99,3 +99,47 @@ MEDICAL_OTHER_DEPENDANT_MAX = 15_846
 # dividends: [ODTC] 2020 to 2026, 10.0% eligible and 2.9863% other; [OB].
 DIVIDEND_CREDIT_ELIGIBLE = 0.10
 DIVIDEND_CREDIT_OTHER = 0.029863
+
+# ---------------------------------------------------------------------------
+# Form ON479, Ontario credits (refundable). Layout from the 2025 Form ON479,
+# Worksheet ON479 and Schedule ON479-A [F479-25]. More sources (read 2027-01-02):
+#   [OPC] ontario.ca, "Political contribution tax credit for individuals"
+#         (updated March 17, 2026): 2026 tiers and maximum credit
+#   [OSC] ontario.ca, "Ontario Seniors Care at Home Tax Credit"
+#   [OFT] ontario.ca, "Ontario Fertility Treatment Tax Credit"
+#   [OST] ontario.ca, "Ontario Seniors' Public Transit Tax Credit"
+#   [OCC] ontario.ca, "Ontario Child Care Tax Credit" (CARE) rate table
+# ---------------------------------------------------------------------------
+
+# [OFT] "25% of eligible expenses, up to $20,000, for a maximum tax credit of $5,000"
+FERTILITY_RATE = 0.25
+FERTILITY_MAX_CREDIT = 5_000
+
+# [OSC] 25% of expenses, maximum $1,500, reduced by 5% of family net income over
+# $35,000; you or your spouse or common-law partner turned 70 or older in the year.
+SENIORS_CARE_RATE = 0.25
+SENIORS_CARE_MAX = 1_500
+SENIORS_CARE_THRESHOLD = 35_000
+SENIORS_CARE_REDUCTION_RATE = 0.05
+SENIORS_CARE_AGE = 70
+
+# [OST] up to $3,000 of expenses, credit up to $450 (15%); 65 or older on the
+# last day of the previous tax year.
+SENIORS_TRANSIT_RATE = 0.15
+SENIORS_TRANSIT_MAX_EXPENSES = 3_000
+SENIORS_TRANSIT_AGE_PREVIOUS_YEAR = 65
+
+# [OPC] "75% on the first $509.42 ... 50% on the portion ... between $509.42 and
+# $1,698.08 ... 33.33% on the portion between $1,698.08 and $3,863.33 ... The
+# maximum credit is $1,698.08."
+POLITICAL_CONTRIBUTION_TIERS = [(0, 0.75), (509.42, 0.50), (1_698.08, 0.3333)]
+POLITICAL_CONTRIBUTION_MAX = 1_698.08
+
+# [F479-25] line 17: 5% of Ontario focused flow-through share expenses (Form T1221).
+FLOW_THROUGH_RATE = 0.05
+
+# [OCC] and [F479-25] Schedule ON479-A: rate on the child care expenses deduction
+# by family adjusted income: 75% up to $20,000, then 2 points less for each
+# $2,500 (or part) to $40,000, each $5,000 to $60,000, each $3,600 to $150,000;
+# 0% above $150,000.
+CARE_RATE_BANDS = [(20_000, 0.75, 0), (40_000, 0.75, 2_500), (60_000, 0.59, 5_000), (150_000, 0.51, 3_600)]

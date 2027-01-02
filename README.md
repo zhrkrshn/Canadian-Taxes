@@ -15,7 +15,8 @@ the 2026 tax year.
 > Canada workers benefit from Schedule 6, `forms/schedule_6.py`) works out the
 > refund or balance owing. Ontario tax is calculated (Form ON428,
 > `forms/on428.py`, with Worksheet ON428, `forms/on428_ws.py`, and the LIFT credit from Schedule
-> ON428-A, `forms/on428a.py`); for the other provinces and territories, provincial tax
+> ON428-A, `forms/on428a.py`), and so are the Ontario refundable credits
+> (Form ON479, `forms/on479.py`); for the other provinces and territories, provincial tax
 > (line 42800) is not calculated yet: enter it by hand, or the refund will be
 > too high. Rates and form lines are added form by form, each taken from official Canada
 > Revenue Agency (CRA) and provincial sources and cited in

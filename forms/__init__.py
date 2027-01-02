@@ -30,6 +30,7 @@ FORM_MODULES = [
     "on428_ws",        # Worksheet ON428
     "on428a",          # Schedule ON428-A, LIFT credit
     "on428",           # Form ON428, Ontario tax
+    "on479",           # Form ON479, Ontario credits
 ]
 
 
