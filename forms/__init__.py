@@ -16,7 +16,7 @@ and cited in docs/SOURCES.md. Add a new module's name to FORM_MODULES below.
 import importlib
 
 FORM_MODULES = [
-    # "t1",          # T1 Income Tax and Benefit Return (5000-R)
+    "t1",            # T1 Income Tax and Benefit Return (5000-R), Steps 2 to 4
     # "schedule_1",  # Federal Tax (5000-S1)
 ]
 
