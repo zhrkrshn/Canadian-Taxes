@@ -119,7 +119,8 @@ class MedicalSupplementTest(unittest.TestCase):
         v = run6(self.MED, employment_income=20_000, medical_expenses=3_000)
         # Allowable 3,000 - 600 = 2,400; 25% = 600; family income under $33,960.
         self.assertEqual(v["medical_expense_supplement"], 600)
-        self.assertEqual(v["refund"], 600)
+        # Plus the full Canada workers benefit for a single person ($1,665).
+        self.assertEqual(v["refund"], 600 + 1_665)
 
     def test_capped_and_reduced(self):
         v = run6(self.MED, employment_income=40_000, medical_expenses=10_000)

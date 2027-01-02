@@ -149,7 +149,7 @@ def cells(data, situation=None):
                   "labour_sponsored_funds_credit"), flags="o"),
         Cell("federal_tax_after_credits", "41700", "Line 40600 minus line 41600",
              lambda cv: max(0, cv("federal_tax") - cv("federal_tax_credits_part_c"))),
-        _inp("acwb", "41500", "Advanced Canada workers benefit (ACWB) (Schedule 6)", "employed", "self_employed"),
+        # Line 41500 comes from Schedule 6, forms/schedule_6.py.
         _inp("special_taxes", "41800", "Special taxes", "other_items"),
         Cell("net_federal_tax", "42000", "Net federal tax",
              _sum("federal_tax_after_credits", "acwb", "special_taxes")),

@@ -25,6 +25,7 @@ FORM_MODULES = [
     "schedule_11",     # Schedule 11, tuition and the Canada training credit
     "t1_federal_ws",   # Federal Worksheet
     "t1_federal_tax",  # T1 Step 5: Federal tax
+    "schedule_6",      # Schedule 6, Canada workers benefit
     "t1_refund",       # T1 Step 6: Refund or balance owing
     "on428_ws",        # Worksheet ON428
     "on428a",          # Schedule ON428-A, LIFT credit

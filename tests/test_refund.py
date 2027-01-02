@@ -33,7 +33,7 @@ class Step6Test(unittest.TestCase):
         self.assertEqual(v["social_benefits_repayment_payable"], 1_500)
 
     def test_refundable_credits_can_create_refund(self):
-        v = run(canada_workers_benefit=800, educator_supplies=1_500).values
+        v = run(gst_hst_rebate=800, educator_supplies=1_500).values
         self.assertEqual(v["educator_supply_credit"], 250)
         self.assertEqual(v["refund"], 1_050)
 

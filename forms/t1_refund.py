@@ -57,7 +57,6 @@ def cells(data, situation=None):
              flags="u"),
         Cell("quebec_abatement", "44000", "Refundable Quebec abatement",
              flags="uo", situation=_in_quebec),
-        _inp("canada_workers_benefit", "45300", "Canada workers benefit (CWB) (Schedule 6)", "employed", "self_employed"),
         _inp("multigenerational_home_credit", "45355", "Multigenerational home renovation tax credit (MHRTC) (Schedule 12)", "other_items"),
         _inp("itc_refund", "45400", "Refund of investment tax credit (Form T2038(IND))", "other_items"),
         _inp("part_xii2_credit", "45600", "Part XII.2 tax credit (box 38 of all T3 slips and box 209 of all T5013 slips)", "investment_income"),

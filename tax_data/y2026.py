@@ -182,3 +182,23 @@ TUITION_TRANSFER_MAX = 5_000
 # cancelled (Department of Finance, September 2026 backgrounder: "cancelling the
 # proposed increase in the capital gains inclusion rate").
 CAPITAL_GAINS_INCLUSION_RATE = 0.5
+
+# ---------------------------------------------------------------------------
+# Schedule 6, Canada workers benefit. Amounts from [I] "Federal Canada Workers
+# Benefit (CWB)" and "CWB disability supplement", 2026 column. The 27% phase-in
+# and 15% (7.5%) phase-out rates are from the 2025 Schedule 6 [S6-25]; re-check
+# against the 2026 schedule.
+# ---------------------------------------------------------------------------
+CWB_MIN_WORKING_INCOME = 3_000
+CWB_RATE = 0.27
+CWB_MAX_SINGLE = 1_665
+CWB_MAX_FAMILY = 2_869
+CWB_THRESHOLD_SINGLE = 27_392
+CWB_THRESHOLD_FAMILY = 31_251
+CWB_REDUCTION_RATE = 0.15
+CWB_SECONDARY_EARNER_EXEMPTION = 16_714
+CWB_DISABILITY_MIN_WORKING_INCOME = 1_150
+CWB_DISABILITY_MAX = 860
+CWB_DISABILITY_THRESHOLD_SINGLE = 38_495
+CWB_DISABILITY_THRESHOLD_FAMILY = 50_377
+CWB_DISABILITY_REDUCTION_RATE_SPOUSE_DTC = 0.075
