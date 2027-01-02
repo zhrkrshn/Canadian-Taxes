@@ -81,3 +81,14 @@ SEARCH_AND_RESCUE_VOLUNTEERS_AMOUNT = 6_000    # line 31240
 
 # Not yet included: the Top-Up Tax Credit (line 34990), which [F] says applies
 # for 2025 to 2030. Its 2026 calculation will come from the 2026 Federal Worksheet.
+
+
+# ---------------------------------------------------------------------------
+# Step 6: Refund or balance owing
+# ---------------------------------------------------------------------------
+
+# Line 46900, eligible educator school supply tax credit: 25% of supplies
+# expenses (line 46800), up to $1,000 of expenses. From the 2025 return
+# (5000-R, line 161). No 2026 source found yet; re-check against the 2026 return.
+EDUCATOR_SUPPLY_EXPENSES_MAX = 1_000
+EDUCATOR_SUPPLY_CREDIT_RATE = 0.25

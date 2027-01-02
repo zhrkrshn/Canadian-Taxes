@@ -22,6 +22,7 @@ figures are added.
 | 14% non-refundable credit rate for 2026; basic personal amount phase-out range; pension, home buyers', home accessibility, volunteer firefighter and search-and-rescue maximums; worked example used in tests | Department of Finance, [Report on the Impact of Reducing the Lowest Marginal Personal Income Tax Rate on Non-Refundable Tax Credits](https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html) (June 2026) | 2027-01-01 | `tax_data/y2026.py`, `tests/test_federal_credits.py` |
 | T1 Steps 2 to 4: line numbers, wording and arithmetic for total income (15000), net income (23600) and taxable income (26000) | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1.py` |
 | T1 Step 5 (Parts A, B and C): line numbers, wording and arithmetic from federal tax on taxable income to net federal tax (42000); Canada employment amount rule (lesser of the maximum and lines 10100 plus 10400); age amount for people 65 or older at year end | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1_federal_tax.py` |
+| T1 Step 6: line numbers, wording and arithmetic from total payable (43500) to refund (48400) or balance owing (48500); educator school supply credit (25% of up to $1,000) | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1_refund.py`, `tax_data/y2026.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
 
 ## Open items
@@ -33,7 +34,12 @@ figures are added.
   EI premiums, Schedule 9 (donations), Schedule 11 (tuition), the pension income
   amount, the dividend tax credit, the political contribution credit and other
   Part C credits.
-- Re-check `forms/t1.py` and `forms/t1_federal_tax.py` against the 2026 return (5000-R) when it is published.
+- Step 6 lines entered by hand until their forms are built: provincial or
+  territorial tax (line 42800, Form 428), Schedule 8 and 13 amounts payable, the
+  refundable medical expense supplement, the Canada workers benefit (Schedule 6),
+  the Canada training credit, and Form 479 credits.
+- Find a 2026 source for the educator school supply credit (25%, $1,000).
+- Re-check `forms/t1.py`, `forms/t1_federal_tax.py` and `forms/t1_refund.py` against the 2026 return (5000-R) when it is published.
 - Lines 23500 (social benefits repayment) and 25000 with net federal supplements
   come from Federal Worksheet calculations that are not built yet; they are
   entered by hand for now.
