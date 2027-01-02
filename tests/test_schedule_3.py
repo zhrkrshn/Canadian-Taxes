@@ -1,7 +1,12 @@
 import unittest
 
-from tests.helper import Y
-from tests.test_federal_tax import run
+from tests.helper import Y, build
+
+
+def run(situation, **inputs):
+    cs = build(situation, inputs, provincial=False)
+    cs.compute("net_federal_tax", "net_capital_loss_for_year")
+    return cs.values
 
 CG = {"birth_year": 1990, "capital_gains": True}
 
