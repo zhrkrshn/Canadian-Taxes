@@ -1,31 +1,15 @@
 import unittest
 
 import forms.on428 as on428
-import forms.on428a as on428a
-import forms.on428_ws as on428_ws
-import forms.t1 as t1
-import forms.t1_federal_tax as fed
-import forms.schedule_5 as s5
-import forms.t1_federal_ws as ws
 import forms.t1_refund as step6
-from cells import CellSet
-from tax_data import load, load_province
+from tax_data import load_province
+from tests.helper import Y, build
 
-Y = load(2026)
 O = load_province(2026, "ON")
 
 
 def run(situation=None, **inputs):
-    situation = {"birth_year": 1990, "province": "ON", **(situation or {})}
-    cs = CellSet()
-    cs.situation = situation
-    for f in (t1, s5, ws, fed, step6, on428_ws, on428a, on428):
-        cs.add_form(f.FORM_ID, f.cells(Y, situation))
-    unknown = set(inputs) - set(cs.cells)
-    assert not unknown, unknown
-    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
-    assert not not_inputs, "calculated, not entered: %s" % not_inputs
-    cs.inputs = inputs
+    cs = build({"birth_year": 1990, "province": "ON", **(situation or {})}, inputs)
     cs.compute("ontario_tax", *step6.RESULTS)
     return cs.values
 
@@ -68,18 +52,20 @@ class FunctionsTest(unittest.TestCase):
 
 class OntarioReturnTest(unittest.TestCase):
     def test_employee(self):
-        v = run(employment_income=70_000, rrsp_deduction=5_000,
-                cpp_employment=3_500, ei_premiums=1_100)
-        self.assertEqual(v["taxable_income"], 65_000)
-        # Worked by hand: 53,891 x 5.05% + 11,109 x 9.15%
-        self.assertEqual(v["on_tax_on_taxable_income"], 3_737.97)
-        # (12,989 + 3,500 + 1,100) x 5.05%
-        self.assertEqual(v["on_non_refundable_credits"], 888.24)
+        v = run(employment_income=70_000, rrsp_deduction=5_000, cpp_pensionable_earnings=70_000,
+                cpp_contributions_box16=3_956.75, ei_insurable_earnings=70_000,
+                ei_premiums_deducted=1_123.07)
+        # 70,000 - 5,000 RRSP - 665 CPP enhanced contributions (line 22215)
+        self.assertEqual(v["taxable_income"], 64_335)
+        # Worked by hand: 53,891 x 5.05% + 10,444 x 9.15%
+        self.assertEqual(v["on_tax_on_taxable_income"], 3_677.12)
+        # (12,989 + 3,291.75 + 1,123.07) x 5.05%
+        self.assertEqual(v["on_non_refundable_credits"], 878.89)
         self.assertEqual(v["on_surtax"], 0)
         self.assertEqual(v["on_tax_reduction"], 0)
         self.assertEqual(v["on_health_premium"], 600)
-        self.assertEqual(v["ontario_tax"], 3_449.73)
-        self.assertEqual(v["provincial_tax"], 3_449.73)
+        self.assertEqual(v["ontario_tax"], 3_398.23)
+        self.assertEqual(v["provincial_tax"], 3_398.23)
 
     def test_low_income_tax_reduction(self):
         v = run(other_income=20_000)

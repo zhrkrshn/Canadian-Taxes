@@ -1,25 +1,10 @@
 import unittest
 
-import forms.t1 as t1
-import forms.t1_federal_tax as fed
-import forms.schedule_5 as s5
-import forms.t1_federal_ws as ws
-from cells import CellSet
-from tax_data import load
-
-Y = load(2026)
+from tests.helper import Y, build
 
 
 def run(situation=None, **inputs):
-    situation = situation or {"birth_year": 1990}
-    cs = CellSet()
-    for f in (t1, s5, ws, fed):
-        cs.add_form(f.FORM_ID, f.cells(Y, situation))
-    unknown = set(inputs) - set(cs.cells)
-    assert not unknown, unknown
-    not_inputs = [n for n in inputs if not cs.cells[n].is_input]
-    assert not not_inputs, "calculated, not entered: %s" % not_inputs
-    cs.inputs = inputs
+    cs = build(situation or {"birth_year": 1990}, inputs, provincial=False)
     cs.compute("net_federal_tax")
     return cs.values
 
@@ -39,11 +24,20 @@ class FederalTaxTest(unittest.TestCase):
         self.assertEqual(round(v["net_federal_tax"]), 6_193)
 
     def test_employee_gets_canada_employment_amount(self):
-        v = run(employment_income=70_000, cpp_employment=3_500, ei_premiums=1_100)
+        # A T4 with the full CPP and EI deducted on $70,000:
+        # CPP (70,000 - 3,500) x 5.95% = 3,956.75; EI 68,900 x 1.63% = 1,123.07.
+        v = run(employment_income=70_000, cpp_pensionable_earnings=70_000,
+                cpp_contributions_box16=3_956.75, ei_insurable_earnings=70_000,
+                ei_premiums_deducted=1_123.07)
         self.assertEqual(v["canada_employment_amount"], 1_501)
-        amounts = 16_452 + 1_501 + 3_500 + 1_100
+        # Schedule 8: base 66,500 x 4.95% on line 30800; first additional
+        # 66,500 x 1% deducted on line 22215.
+        self.assertEqual(v["cpp_employment"], 3_291.75)
+        self.assertEqual(v["cpp_enhanced_deduction"], 665)
+        self.assertEqual(v["ei_premiums"], 1_123.07)
+        amounts = round(16_452 + 1_501 + 3_291.75 + 1_123.07, 2)
         self.assertEqual(v["total_credit_amounts"], amounts)
-        tax = round(58_523 * 0.14 + (70_000 - 58_523) * 0.205, 2)
+        tax = round(58_523 * 0.14 + (69_335 - 58_523) * 0.205, 2)
         self.assertAlmostEqual(v["net_federal_tax"], round(tax - round(amounts * 0.14, 2), 2))
 
     def test_canada_employment_amount_limited_to_employment_income(self):

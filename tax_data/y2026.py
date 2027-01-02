@@ -130,3 +130,27 @@ MEDICAL_SUPPLEMENT_MIN_EARNINGS = 4_478
 MEDICAL_SUPPLEMENT_FAMILY_THRESHOLD = 33_960
 MEDICAL_SUPPLEMENT_RATE = 0.25
 MEDICAL_SUPPLEMENT_REDUCTION_RATE = 0.05
+
+# ---------------------------------------------------------------------------
+# CPP contributions (Schedule 8) and EI premiums (Form T2204)
+#
+# [T4127] CRA, T4127 Payroll Deductions Formulas, 122nd edition (January 1,
+#         2026), chapter 8 tables for CPP and EI. [S8-25] and [T2204-25], the
+#         2025 Schedule 8 and Form T2204, for the layout and the $2,000 rule.
+# ---------------------------------------------------------------------------
+
+# [T4127] "CPP (Canada except QC) 74,600.00 3,500.00 71,100.00 0.0595 4,230.45";
+# base 0.0495 (maximum 3,519.45); first additional 0.0100 (711.00); second
+# additional 0.0400 on earnings from 74,600 to 85,000 (416.00).
+CPP_YMPE = 74_600
+CPP_YAMPE = 85_000
+CPP_BASIC_EXEMPTION = 3_500
+CPP_BASE_RATE = 0.0495
+CPP_FIRST_ADDITIONAL_RATE = 0.01
+CPP_SECOND_ADDITIONAL_RATE = 0.04
+
+# [T4127] "Canada except QC 68,900.00 0.0163 ... 1,123.07"
+EI_MAX_INSURABLE_EARNINGS = 68_900
+EI_RATE = 0.0163
+# [T2204-25] premiums are refunded, not claimed, on insurable earnings of $2,000 or less.
+EI_MIN_INSURABLE_EARNINGS = 2_000

@@ -11,9 +11,9 @@ when the CRA publishes it.
 
 Lines 31400, 31600, 31800, 33199, 40425 and 41000 come from the Federal
 Worksheet, forms/t1_federal_ws.py. Amounts that the return takes from a schedule
-or form not built yet (for example Schedule 8, Schedule 9, Schedule 11) are
+or form not built yet (for example Schedule 9, Schedule 11) are
 entered by hand for now. Lines 30300 to 30450 come from Schedule 5,
-forms/schedule_5.py.
+forms/schedule_5.py; lines 30800 to 31200 from Schedule 8, forms/schedule_8.py.
 """
 
 from cells import Cell
@@ -66,9 +66,7 @@ def cells(data, situation=None):
         _inp("caregiver_children_count", "30499", "Number of infirm children under 18 you are claiming the Canada caregiver amount for", "dependants"),
         Cell("caregiver_children", "30500", "Canada caregiver amount for infirm children under 18",
              lambda cv: cv("caregiver_children_count") * d.CAREGIVER_AMOUNT_CHILD, flags="o"),
-        _inp("cpp_employment", "30800", "Base CPP or QPP contributions through employment income (Schedule 8)", "employed"),
-        _inp("cpp_self_employment", "31000", "Base CPP or QPP contributions on self-employment income and other earnings (Schedule 8)", "self_employed"),
-        _inp("ei_premiums", "31200", "Employment insurance premiums through employment (boxes 18 and 55 of all T4 slips)", "employed"),
+        # Lines 30800, 31000 and 31200 come from Schedule 8 and Form T2204, forms/schedule_8.py.
         _inp("ei_premiums_self_employment", "31217", "Employment insurance premiums on self-employment and other eligible earnings (Schedule 13)", "self_employed"),
     ]
     out += _capped("volunteer_firefighters", "31220", "Volunteer firefighters' amount",

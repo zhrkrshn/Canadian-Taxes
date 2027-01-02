@@ -37,7 +37,6 @@ def cells(data, situation=None):
     d = data
     province = (situation or {}).get("province")
     out = [
-        _inp("cpp_payable_self_employment", "42100", "CPP contributions payable on self-employment income and other earnings (Schedule 8)", "self_employed"),
         _inp("ei_payable_self_employment", "42120", "Employment insurance premiums payable on self-employment and other eligible earnings (Schedule 13)", "self_employed"),
         Cell("social_benefits_repayment_payable", "42200", "Social benefits repayment (amount from line 23500)",
              lambda cv: cv("social_benefits_repayment"), flags="o"),
@@ -58,8 +57,6 @@ def cells(data, situation=None):
              flags="u"),
         Cell("quebec_abatement", "44000", "Refundable Quebec abatement",
              flags="uo", situation=_in_quebec),
-        _inp("cpp_overpayment", "44800", "CPP or QPP overpayment", "employed", "self_employed"),
-        _inp("ei_overpayment", "45000", "Employment insurance (EI) overpayment", "employed"),
         _inp("canada_workers_benefit", "45300", "Canada workers benefit (CWB) (Schedule 6)", "employed", "self_employed"),
         _inp("canada_training_credit", "45350", "Canada training credit (CTC) (Schedule 11)", "tuition"),
         _inp("multigenerational_home_credit", "45355", "Multigenerational home renovation tax credit (MHRTC) (Schedule 12)", "other_items"),
