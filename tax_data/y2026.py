@@ -115,3 +115,18 @@ DIVIDEND_CREDIT_OTHER = 0.090301
 POLITICAL_CONTRIBUTION_TIERS = [(0, 0.75), (400, 0.50), (750, 0.3333)]
 POLITICAL_CONTRIBUTION_CREDIT_MAX = 650
 POLITICAL_CONTRIBUTION_FOR_MAX = 1_275
+
+# Line 23500, social benefits repayment (OAS part). Threshold from [I] "Old age
+# security repayment threshold" ($95,323 for 2026). The 15% rate is from [W25]
+# line 23500, line 18; re-check against the 2026 worksheet.
+OAS_REPAYMENT_THRESHOLD = 95_323
+OAS_REPAYMENT_RATE = 0.15
+
+# Line 45200, refundable medical expense supplement. Amounts from [I]
+# "Refundable medical expense supplement" (2026 column). The 25% and 5% rates
+# are from [W25] line 45200, lines 12 and 15; re-check against the 2026 worksheet.
+MEDICAL_SUPPLEMENT_MAX = 1_534
+MEDICAL_SUPPLEMENT_MIN_EARNINGS = 4_478
+MEDICAL_SUPPLEMENT_FAMILY_THRESHOLD = 33_960
+MEDICAL_SUPPLEMENT_RATE = 0.25
+MEDICAL_SUPPLEMENT_REDUCTION_RATE = 0.05

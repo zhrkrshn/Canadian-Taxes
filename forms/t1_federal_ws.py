@@ -7,6 +7,8 @@ Line 31800  Disability amount transferred from a dependant (one dependant)
 Line 33199  Medical expenses for other dependants (up to three dependants)
 Line 40425  Federal dividend tax credit
 Line 41000  Federal political contribution tax credit
+Line 23500  Social benefits repayment
+Line 45200  Refundable medical expense supplement
 
 Layout follows the 2025 Federal Worksheet; 2026 figures are in
 tax_data/y2026.py. See docs/SOURCES.md. Lines 30000 and 30100 are calculated in
@@ -141,5 +143,66 @@ def cells(data, situation=None):
         _input("political_contributions", "Line 40900: total federal political contributions", _has("donations")),
         Cell("political_contribution_credit", "41000", "Federal political contribution tax credit",
              lambda cv: political_contribution_credit(max(0, cv("political_contributions")), d), flags="o"),
+    ]
+
+    # Shared inputs for adjusted net income (also used by Schedule ON428-A).
+    spouse = _has("has_spouse")
+    spouse_other = _has("has_spouse", "other_items")
+    out += [
+        _input("rdsp_repayment", "Registered disability savings plan (RDSP) income repayment included on line 23200 of your return", other),
+        _input("spouse_net_income", "Your spouse's or common-law partner's net income (line 23600 of their return; if it would be negative, enter the negative amount)", spouse),
+        _input("spouse_uccb_repayment", "Amount from line 21300 of your spouse's or common-law partner's return", spouse_other),
+        _input("spouse_rdsp_repayment", "RDSP income repayment included on line 23200 of your spouse's or common-law partner's return", spouse_other),
+        _input("spouse_uccb", "Amount from line 11700 of your spouse's or common-law partner's return", spouse_other),
+        _input("spouse_rdsp_income", "RDSP income included on line 12500 of your spouse's or common-law partner's return", spouse_other),
+        # Net income as it would be if line 23600 could be negative, plus
+        # repayments, minus UCCB and RDSP income.
+        Cell("adjusted_net_income", "", "Your adjusted net income",
+             lambda cv: round(max(0, cv("net_income_before_adjustments") - cv("social_benefits_repayment")
+                                  + cv("uccb_repayment") + cv("rdsp_repayment")
+                                  - cv("uccb") - cv("rdsp_income")), 2), flags="o"),
+        Cell("spouse_adjusted_net_income", "", "Your spouse's or common-law partner's adjusted net income",
+             lambda cv: round(max(0, cv("spouse_net_income") + cv("spouse_uccb_repayment")
+                                  + cv("spouse_rdsp_repayment") - cv("spouse_uccb")
+                                  - cv("spouse_rdsp_income")), 2), flags="o", situation=spouse),
+    ]
+
+    # Line 23500: Social benefits repayment
+    benefits = lambda s: bool(s.get("pension_income") or s.get("government_benefits"))
+    out += [
+        _input("oas_overpayment_recovered", "Line 23500: overpayment of OAS benefits recovered (box 20 of your T4A(OAS) slip)", _has("pension_income")),
+        _input("ei_benefits_repayment", "Line 23500: EI benefits repayment from line 4 of the repayment chart on your T4E slip, if any", _has("government_benefits")),
+        Cell("oas_repayment_income", "", "Adjusted net income for the OAS repayment (line 15)",
+             lambda cv: cv("net_income_before_adjustments") - cv("ei_benefits_repayment") - cv("uccb")
+             - cv("rdsp_income") + cv("uccb_repayment") + cv("rdsp_repayment"), flags="o", situation=benefits),
+        Cell("oas_repayment", "", "OAS repayment: the lesser of OAS and net federal supplements, and %g%% of income over $%s (line 19)"
+             % (d.OAS_REPAYMENT_RATE * 100, format(d.OAS_REPAYMENT_THRESHOLD, ",")),
+             lambda cv: round(min(max(0, cv("oas_pension") + cv("net_federal_supplements") - cv("oas_overpayment_recovered")),
+                                  max(0, cv("oas_repayment_income") - d.OAS_REPAYMENT_THRESHOLD) * d.OAS_REPAYMENT_RATE), 2),
+             flags="o", situation=benefits),
+        Cell("social_benefits_repayment", "23500", "Social benefits repayment",
+             lambda cv: round(cv("oas_repayment") + cv("ei_benefits_repayment"), 2), flags="o"),
+    ]
+
+    # Line 45200: Refundable medical expense supplement
+    adult = _age_at_least(situation, d.YEAR, 18)
+    out += [
+        Cell("medical_supplement_earnings", "", "Employment income less employment deductions, plus net self-employment profits",
+             lambda cv: max(0, cv("employment_income") + cv("other_employment_income") - cv("rpp_deduction")
+                            - cv("union_dues") - cv("other_employment_expenses") - cv("clergy_residence"))
+             + sum(max(0, cv(n)) for n in ("net_business_income", "net_professional_income",
+                                            "net_commission_income", "net_farming_income",
+                                            "net_fishing_income")),
+             flags="o", situation=_has("medical_expenses")),
+        Cell("medical_supplement_family_income", "", "Adjusted family net income (line 6)",
+             lambda cv: cv("adjusted_net_income") + cv("spouse_adjusted_net_income"),
+             flags="o", situation=_has("medical_expenses")),
+        Cell("medical_expense_supplement", "45200", "Refundable medical expense supplement",
+             lambda cv: 0 if not adult or cv("medical_supplement_earnings") < d.MEDICAL_SUPPLEMENT_MIN_EARNINGS
+             else round(max(0, min(d.MEDICAL_SUPPLEMENT_MAX,
+                                   (cv("disability_supports") + cv("allowable_medical_expenses")) * d.MEDICAL_SUPPLEMENT_RATE)
+                            - max(0, cv("medical_supplement_family_income") - d.MEDICAL_SUPPLEMENT_FAMILY_THRESHOLD)
+                            * d.MEDICAL_SUPPLEMENT_REDUCTION_RATE), 2),
+             flags="o"),
     ]
     return out

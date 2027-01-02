@@ -6,7 +6,6 @@ docs/SOURCES.md.
 """
 
 from cells import Cell
-from forms.t1 import _inp
 from tax_data import load_province
 
 FORM_ID = "on428a"
@@ -19,10 +18,6 @@ def applies(situation):
     return situation.get("province") == "ON"
 
 
-def _spouse_other(s):
-    return bool(s.get("has_spouse")) and bool(s.get("other_items"))
-
-
 def cells(data, situation=None):
     o = load_province(data.YEAR, "ON")
     has_spouse = bool((situation or {}).get("has_spouse"))
@@ -33,24 +28,13 @@ def cells(data, situation=None):
              % (o.LIFT_RATE * 100, o.LIFT_MAX),
              lambda cv: round(min(o.LIFT_MAX, max(0, cv("lift_employment_income")) * o.LIFT_RATE), 2),
              flags="o"),
-        _inp("rdsp_repayment", "", "Registered disability savings plan (RDSP) income repayment included on line 23200 of your return", "other_items"),
-        # Line 6 is net income as it would be if line 23600 could be negative.
+        # Adjusted net income for you and your spouse or common-law partner is
+        # calculated on the Federal Worksheet (forms/t1_federal_ws.py); it is
+        # defined the same way as lines 13 and 28 of this schedule.
         Cell("lift_adjusted_net_income", "", "Your adjusted net income (line 13)",
-             lambda cv: round(max(0, cv("net_income_before_adjustments") - cv("social_benefits_repayment")
-                                  + cv("uccb_repayment") + cv("rdsp_repayment")
-                                  - cv("uccb") - cv("rdsp_income")), 2), flags="o"),
-        Cell("spouse_uccb_repayment", "", "Amount from line 21300 of your spouse's or common-law partner's return",
-             flags="uo", situation=_spouse_other),
-        Cell("spouse_rdsp_repayment", "", "RDSP income repayment included on line 23200 of your spouse's or common-law partner's return",
-             flags="uo", situation=_spouse_other),
-        Cell("spouse_uccb", "", "Amount from line 11700 of your spouse's or common-law partner's return",
-             flags="uo", situation=_spouse_other),
-        Cell("spouse_rdsp_income", "", "RDSP income included on line 12500 of your spouse's or common-law partner's return",
-             flags="uo", situation=_spouse_other),
+             lambda cv: cv("adjusted_net_income"), flags="o"),
         Cell("lift_spouse_adjusted_net_income", "", "Your spouse's or common-law partner's adjusted net income (line 28)",
-             lambda cv: round(max(0, cv("spouse_net_income") + cv("spouse_uccb_repayment")
-                                  + cv("spouse_rdsp_repayment") - cv("spouse_uccb")
-                                  - cv("spouse_rdsp_income")), 2) if has_spouse else 0,
+             lambda cv: cv("spouse_adjusted_net_income") if has_spouse else 0,
              flags="o", situation=lambda s: bool(s.get("has_spouse"))),
         Cell("lift_income_over_threshold", "", "Income over the threshold (line 19/38: the greater of individual and family amounts)",
              lambda cv: max(

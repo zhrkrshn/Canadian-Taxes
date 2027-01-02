@@ -2,6 +2,12 @@ import unittest
 
 import forms.t1_federal_ws as ws
 from tests.test_federal_tax import Y, run
+from tests.test_refund import run as run_with_step6
+
+
+def run6(situation, **inputs):
+    """Run through Step 6, where the refundable supplement goes."""
+    return run_with_step6({"birth_year": 1990, "province": "NS", **situation}, **inputs).values
 
 
 class PensionTest(unittest.TestCase):
@@ -74,6 +80,67 @@ class PoliticalContributionTest(unittest.TestCase):
         self.assertEqual(credit(1_000), round(475 + 250 * 0.3333, 2))
         self.assertEqual(credit(1_275), 650)
         self.assertEqual(credit(5_000), 650)
+
+
+class SocialBenefitsRepaymentTest(unittest.TestCase):
+    SENIOR = {"birth_year": 1955, "pension_income": True}
+
+    def test_figures_match_cra(self):
+        # CRA indexation table, 2026 column.
+        self.assertEqual(Y.OAS_REPAYMENT_THRESHOLD, 95_323)
+        self.assertEqual((Y.MEDICAL_SUPPLEMENT_MAX, Y.MEDICAL_SUPPLEMENT_MIN_EARNINGS,
+                          Y.MEDICAL_SUPPLEMENT_FAMILY_THRESHOLD), (1_534, 4_478, 33_960))
+
+    def test_no_repayment_below_threshold(self):
+        v = run(self.SENIOR, oas_pension=8_000, other_pensions=80_000)
+        self.assertEqual(v["social_benefits_repayment"], 0)
+
+    def test_oas_repayment(self):
+        v = run(self.SENIOR, oas_pension=8_000, other_pensions=100_000)
+        # 15% x (108,000 - 95,323)
+        self.assertEqual(v["social_benefits_repayment"], 1_901.55)
+        self.assertEqual(v["net_income"], 108_000 - 1_901.55)
+
+    def test_limited_to_oas_received(self):
+        v = run(self.SENIOR, oas_pension=2_000, other_pensions=200_000)
+        self.assertEqual(v["social_benefits_repayment"], 2_000)
+
+    def test_ei_repayment_added_and_lowers_oas_income(self):
+        v = run({**self.SENIOR, "government_benefits": True}, oas_pension=8_000,
+                other_pensions=100_000, ei_benefits_repayment=1_000)
+        self.assertEqual(v["oas_repayment"], round(0.15 * (107_000 - 95_323), 2))
+        self.assertEqual(v["social_benefits_repayment"], round(0.15 * 11_677 + 1_000, 2))
+
+
+class MedicalSupplementTest(unittest.TestCase):
+    MED = {"medical_expenses": True}
+
+    def test_basic(self):
+        v = run6(self.MED, employment_income=20_000, medical_expenses=3_000)
+        # Allowable 3,000 - 600 = 2,400; 25% = 600; family income under $33,960.
+        self.assertEqual(v["medical_expense_supplement"], 600)
+        self.assertEqual(v["refund"], 600)
+
+    def test_capped_and_reduced(self):
+        v = run6(self.MED, employment_income=40_000, medical_expenses=10_000)
+        # min(1,534, 25% x 8,800) - 5% x (40,000 - 33,960)
+        self.assertEqual(v["medical_expense_supplement"], round(1_534 - 0.05 * 6_040, 2))
+
+    def test_needs_minimum_earnings(self):
+        v = run6(self.MED, other_income=20_000, medical_expenses=3_000)
+        self.assertEqual(v["medical_expense_supplement"], 0)
+        v = run6(self.MED, net_business_income=4_000, medical_expenses=3_000, other_income=5_000)
+        self.assertEqual(v["medical_expense_supplement"], 0)
+
+    def test_must_be_18(self):
+        v = run6({**self.MED, "birth_year": 2010}, employment_income=20_000, medical_expenses=3_000)
+        self.assertEqual(v["medical_expense_supplement"], 0)
+
+    def test_spouse_income_counts(self):
+        v = run6({**self.MED, "has_spouse": True}, employment_income=20_000,
+                medical_expenses=3_000, spouse_net_income=30_000)
+        self.assertEqual(v["medical_supplement_family_income"], 50_000)
+        self.assertEqual(v["medical_expense_supplement"], 0)
 
 
 if __name__ == "__main__":

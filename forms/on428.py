@@ -72,7 +72,6 @@ def cells(data, situation=None):
              lambda cv: round(max(0, o.AGE_AMOUNT - o.AGE_AMOUNT_REDUCTION_RATE
                                   * max(0, cv("net_income") - o.AGE_AMOUNT_THRESHOLD)), 2)
              if senior else 0, flags="o"),
-        _inp("spouse_net_income", "", "Your spouse's or common-law partner's net income (line 23600 of their return)", "has_spouse"),
         Cell("on_spouse_amount", "58120", "Spouse or common-law partner amount",
              lambda cv: reduced(o.SPOUSE_AMOUNT_BASE, o.SPOUSE_AMOUNT_MAX, "spouse_net_income")(cv)
              if (situation or {}).get("has_spouse") else 0, flags="o"),

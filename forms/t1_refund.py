@@ -60,7 +60,6 @@ def cells(data, situation=None):
              flags="uo", situation=_in_quebec),
         _inp("cpp_overpayment", "44800", "CPP or QPP overpayment", "employed", "self_employed"),
         _inp("ei_overpayment", "45000", "Employment insurance (EI) overpayment", "employed"),
-        _inp("medical_expense_supplement", "45200", "Refundable medical expense supplement (Federal Worksheet)", "medical_expenses"),
         _inp("canada_workers_benefit", "45300", "Canada workers benefit (CWB) (Schedule 6)", "employed", "self_employed"),
         _inp("canada_training_credit", "45350", "Canada training credit (CTC) (Schedule 11)", "tuition"),
         _inp("multigenerational_home_credit", "45355", "Multigenerational home renovation tax credit (MHRTC) (Schedule 12)", "other_items"),

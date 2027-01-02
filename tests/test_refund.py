@@ -44,7 +44,7 @@ class Step6Test(unittest.TestCase):
         self.assertEqual((v["refund"], v["balance_owing"]), (0, 0))
 
     def test_social_benefits_repayment_carried_to_42200(self):
-        v = run(other_income=90_000, ei_benefits=5_000, social_benefits_repayment=1_500).values
+        v = run(other_income=90_000, ei_benefits=5_000, ei_benefits_repayment=1_500).values
         self.assertEqual(v["social_benefits_repayment_payable"], 1_500)
 
     def test_refundable_credits_can_create_refund(self):
