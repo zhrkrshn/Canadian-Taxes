@@ -13,3 +13,11 @@ def load(year):
         return importlib.import_module("tax_data.y%d" % year)
     except ModuleNotFoundError:
         raise SystemExit("No tax data for %d yet. See tax_data/__init__.py." % year)
+
+
+def load_province(year, province):
+    """The module for a province or territory, e.g. tax_data.y2026_on."""
+    try:
+        return importlib.import_module("tax_data.y%d_%s" % (year, province.lower()))
+    except ModuleNotFoundError:
+        return None

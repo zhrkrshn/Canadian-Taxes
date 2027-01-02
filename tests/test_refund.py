@@ -10,7 +10,7 @@ Y = load(2026)
 
 
 def run(situation=None, **inputs):
-    situation = situation or {"birth_year": 1990, "province": "ON"}
+    situation = situation or {"birth_year": 1990, "province": "NS"}
     cs = CellSet()
     cs.situation = situation
     for f in (t1, fed, step6):
@@ -31,7 +31,7 @@ class Step6Test(unittest.TestCase):
         self.assertEqual(v["balance_owing"], 0)
 
     def test_balance_owing(self):
-        v = run(other_income=60_000, income_tax_deducted=5_000, provincial_tax=2_000).values
+        v = run(other_income=60_000, income_tax_deducted=5_000, provincial_tax_entered=2_000).values
         self.assertAlmostEqual(v["total_payable"], 8_192.73, places=2)
         self.assertAlmostEqual(v["balance_owing"], 3_192.73, places=2)
         self.assertEqual(v["refund"], 0)
@@ -51,10 +51,10 @@ class Step6Test(unittest.TestCase):
 
     def test_quebec_hides_provincial_tax_and_shows_abatement(self):
         cs = run({"birth_year": 1990, "province": "QC"})
-        self.assertFalse(cs.cells["provincial_tax"].situation(cs.situation))
+        self.assertFalse(cs.cells["provincial_tax_entered"].situation(cs.situation))
         self.assertTrue(cs.cells["quebec_abatement"].situation(cs.situation))
         cs = run()
-        self.assertTrue(cs.cells["provincial_tax"].situation(cs.situation))
+        self.assertTrue(cs.cells["provincial_tax_entered"].situation(cs.situation))
         self.assertFalse(cs.cells["quebec_abatement"].situation(cs.situation))
 
 
