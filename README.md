@@ -9,8 +9,10 @@ the 2026 tax year.
 > `tax_data/y2026.py`. The T1 return calculates total, net and taxable income
 > (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
 > `forms/t1_federal_tax.py`). Step 6 (`forms/t1_refund.py`) works
-> out the refund or balance owing, but provincial or territorial tax (line 42800)
-> is not calculated yet: enter it by hand, or the refund will be too high. Rates and form lines are added form by form, each taken from official Canada
+> out the refund or balance owing. Ontario tax is calculated (Form ON428,
+> `forms/on428.py`); for the other provinces and territories, provincial tax
+> (line 42800) is not calculated yet: enter it by hand, or the refund will be
+> too high. Rates and form lines are added form by form, each taken from official Canada
 > Revenue Agency (CRA) and provincial sources and cited in
 > [docs/SOURCES.md](docs/SOURCES.md).
 

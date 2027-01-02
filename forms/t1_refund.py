@@ -6,7 +6,8 @@ Total payable (line 43500), total credits (line 48200), and the refund
 Line numbers, wording and arithmetic follow the 2025 return, 5000-R, e-text
 version (the 2026 return is not yet published); see docs/SOURCES.md.
 
-Provincial or territorial tax (line 42800) and the amounts from Schedule 6,
+Provincial or territorial tax (line 42800) for provinces whose Form 428 is not
+built yet, and the amounts from Schedule 6,
 Schedule 8, Schedule 11, Schedule 12, Schedule 13 and Form 479 are entered by
 hand until those forms are built.
 """
@@ -28,16 +29,27 @@ def _in_quebec(s):
     return s.get("province") == "QC"
 
 
+# Provinces whose Form 428 is built, and the cell holding its result.
+BUILT_428 = {"ON": "ontario_tax"}
+
+
 def cells(data, situation=None):
     d = data
+    province = (situation or {}).get("province")
     out = [
         _inp("cpp_payable_self_employment", "42100", "CPP contributions payable on self-employment income and other earnings (Schedule 8)", "self_employed"),
         _inp("ei_payable_self_employment", "42120", "Employment insurance premiums payable on self-employment and other eligible earnings (Schedule 13)", "self_employed"),
         Cell("social_benefits_repayment_payable", "42200", "Social benefits repayment (amount from line 23500)",
              lambda cv: cv("social_benefits_repayment"), flags="o"),
-        # Residents of Quebec file a separate provincial return with Revenu Quebec.
-        Cell("provincial_tax", "42800", "Provincial or territorial tax (Form 428; entered by hand for now)",
-             flags="u", situation=lambda s: not _in_quebec(s)),
+        # Provinces whose Form 428 is built calculate line 42800; for the others it
+        # is entered by hand for now. Residents of Quebec file a separate
+        # provincial return with Revenu Quebec.
+        Cell("provincial_tax_entered", "", "Line 42800: Provincial or territorial tax (Form 428; entered by hand for now)",
+             flags="u", situation=lambda s: not _in_quebec(s) and s.get("province") not in BUILT_428),
+        Cell("provincial_tax", "42800", "Provincial or territorial tax (Form 428)",
+             lambda cv: cv(BUILT_428[province]) if province in BUILT_428
+             else cv("provincial_tax_entered"),
+             situation=lambda s: not _in_quebec(s)),
         Cell("total_payable", "43500", "Total payable",
              _sum("net_federal_tax", "cpp_payable_self_employment", "ei_payable_self_employment",
                   "social_benefits_repayment_payable", "provincial_tax")),

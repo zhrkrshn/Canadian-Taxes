@@ -23,6 +23,11 @@ figures are added.
 | T1 Steps 2 to 4: line numbers, wording and arithmetic for total income (15000), net income (23600) and taxable income (26000) | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1.py` |
 | T1 Step 5 (Parts A, B and C): line numbers, wording and arithmetic from federal tax on taxable income to net federal tax (42000); Canada employment amount rule (lesser of the maximum and lines 10100 plus 10400); age amount for people 65 or older at year end | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1_federal_tax.py` |
 | T1 Step 6: line numbers, wording and arithmetic from total payable (43500) to refund (48400) or balance owing (48500); educator school supply credit (25% of up to $1,000) | CRA, [5000-R T1 Income Tax and Benefit Return, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-r.html) e-text (2026 not yet published) | 2027-01-02 | `forms/t1_refund.py`, `tax_data/y2026.py` |
+| 2026 Ontario tax brackets and rates | CRA, [Current year tax rates and income brackets (2026)](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html), Ontario table | 2027-01-02 | `tax_data/y2026_on.py` |
+| 2026 Ontario credit rate (5.05%), indexed credit amounts, medical expense ceiling ($2,940), donation rates, tax reduction amounts ($300, $554), farmer food donation rate, LIFT credit description | Ontario Ministry of Finance, [2026 Fall Statement: Descriptions of Tax Provisions](https://budget.ontario.ca/2026/fallstatement/provisions.html) | 2027-01-02 | `tax_data/y2026_on.py` |
+| 2026 Ontario basic personal, age, pension, disability and spouse amounts (cross-check) | CRA, [Form TD1ON, 2026](https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf) | 2027-01-02 | `tax_data/y2026_on.py` |
+| 2026 Ontario surtax thresholds ($5,818 at 20%, $7,446 at 36%), health premium chart, tax reduction formula | CRA, [T4127 Payroll Deductions Formulas, 122nd edition (January 1, 2026)](https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html), Ontario factors V1, V2 and S; July 2026 edition for the basic amount and surtax table | 2027-01-02 | `tax_data/y2026_on.py` |
+| ON428 layout and line numbers | CRA, [Form ON428 (5006-C), 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5006-c.html) e-text (2026 not yet published) | 2027-01-02 | `forms/on428.py` |
 | Layout of the line 30000 and line 30100 calculations; 15% age amount reduction rate | CRA, [5000-D1 Federal Worksheet, 2025](https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/5000-d1.html) (2026 not yet published) | 2027-01-01 | `tax_data/credits.py` |
 
 ## Open items
@@ -38,6 +43,12 @@ figures are added.
   territorial tax (line 42800, Form 428), Schedule 8 and 13 amounts payable, the
   refundable medical expense supplement, the Canada workers benefit (Schedule 6),
   the Canada training credit, and Form 479 credits.
+- ON428 lines entered by hand until built: Ontario caregiver amount and other
+  dependants' medical expenses (Worksheet ON428), Ontario dividend tax credit,
+  tax on split income, minimum tax carryover and additional minimum tax,
+  Schedule ON(S11) tuition, Schedule ON(S2) transfers, provincial foreign tax
+  credit (Form T2036), and the LIFT credit (Schedule ON428-A).
+- Re-check `forms/on428.py` against the 2026 ON428 when it is published.
 - Find a 2026 source for the educator school supply credit (25%, $1,000).
 - Re-check `forms/t1.py`, `forms/t1_federal_tax.py` and `forms/t1_refund.py` against the 2026 return (5000-R) when it is published.
 - Lines 23500 (social benefits repayment) and 25000 with net federal supplements

@@ -1,0 +1,70 @@
+"""Ontario tax figures for the 2026 tax year (Form ON428).
+
+Sources (read 2027-01-02, see docs/SOURCES.md):
+  [R]   CRA, "Current year tax rates and income brackets (2026)", Ontario table
+        https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html
+  [OFS] Ontario Ministry of Finance, 2026 Fall Statement, "Descriptions of Tax
+        Provisions" and "Summary of 2026 Indexed Amounts for Ontario
+        Non-Refundable Tax Credits"
+        https://budget.ontario.ca/2026/fallstatement/provisions.html
+  [TD1] CRA, Form TD1ON, 2026 Ontario Personal Tax Credits Return
+        https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1on/td1on-26e.pdf
+  [P]   CRA, T4127 Payroll Deductions Formulas, 122nd edition (January 1, 2026),
+        Ontario factors V1 (surtax), V2 (health premium) and S (tax reduction)
+        https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  [F25] CRA, Form ON428 (5006-C), 2025. Used only for the form's layout and for
+        figures marked as such; re-check against the 2026 form when published.
+"""
+
+YEAR = 2026
+
+# Part A. [R] "Ontario rate: 2026"; matches [P] Table 8.1 (ON, A and V rows).
+BRACKETS = [
+    (0, 0.0505),
+    (53_891, 0.0915),
+    (107_785, 0.1116),
+    (150_000, 0.1216),
+    (220_000, 0.1316),
+]
+
+# Part B. Credit rate: [OFS] "5.05 per cent" for each credit.
+CREDIT_RATE = 0.0505
+BASIC_PERSONAL_AMOUNT = 12_989                 # [OFS], [TD1], [P] Table 8.2
+AGE_AMOUNT = 6_342                             # [OFS], [TD1]
+AGE_AMOUNT_THRESHOLD = 47_210                  # [OFS], [TD1]
+AGE_AMOUNT_REDUCTION_RATE = 0.15               # [OFS] "15 per cent of the individual's net income above $47,210"
+SPOUSE_AMOUNT_MAX = 11_029                     # [OFS], [TD1]
+SPOUSE_AMOUNT_BASE = 12_132                    # [OFS] "fully phased out when ... net income reaches $12,132"
+ELIGIBLE_DEPENDANT_MAX = 11_029                # [OFS], [TD1]
+ELIGIBLE_DEPENDANT_BASE = 12_132               # [OFS]
+PENSION_INCOME_AMOUNT_MAX = 1_796              # [OFS], [TD1]
+DISABILITY_AMOUNT = 10_494                     # [OFS], [TD1]
+ADOPTION_EXPENSES_MAX = 15_846                 # [OFS], per child
+MEDICAL_EXPENSE_NET_INCOME_CEILING = 2_940     # [OFS]
+MEDICAL_EXPENSE_NET_INCOME_RATE = 0.03         # [OFS]
+DONATION_RATE_FIRST_200 = 0.0505               # [OFS] "5.05 per cent of the first $200"
+DONATION_RATE_OVER_200 = 0.1116                # [OFS] "11.16 per cent on the part ... above $200"
+DONATION_LOW_RATE_LIMIT = 200                  # [OFS]
+
+# Part C.
+# Surtax on Ontario tax: [P] factor V1.
+SURTAX = [(5_818, 0.20), (7_446, 0.36)]
+# Ontario tax reduction: [OFS] and [P] factor S: basic $300 plus $554 per
+# dependent child aged 18 or under and per dependant with a disability; the
+# reduction is twice that total minus Ontario tax.
+TAX_REDUCTION_BASIC = 300
+TAX_REDUCTION_PER_DEPENDANT = 554
+TAX_REDUCTION_MULTIPLIER = 2                   # [P] "2 x ($300 + Y)"; [F25] line 78
+# Community food program donation tax credit for farmers: [OFS] "up to 25 per
+# cent"; [F25] line 87 "multiplied by 25%".
+FARMER_FOOD_DONATION_RATE = 0.25
+
+# Ontario health premium: [P] factor V2 (same chart as [F25] line 89).
+# Each row: (taxable income above, premium at that point, rate, premium cap).
+HEALTH_PREMIUM = [
+    (20_000, 0, 0.06, 300),
+    (36_000, 300, 0.06, 450),
+    (48_000, 450, 0.25, 600),
+    (72_000, 600, 0.25, 750),
+    (200_000, 750, 0.25, 900),
+]
