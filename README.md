@@ -10,7 +10,8 @@ the 2026 tax year.
 > (Steps 2 to 4, `forms/t1.py`) and net federal tax (Step 5,
 > `forms/t1_federal_tax.py`). Step 6 (`forms/t1_refund.py`) works
 > out the refund or balance owing. Ontario tax is calculated (Form ON428,
-> `forms/on428.py`, with the LIFT credit from Schedule ON428-A, `forms/on428a.py`); for the other provinces and territories, provincial tax
+> `forms/on428.py`, with Worksheet ON428, `forms/on428_ws.py`, and the LIFT credit from Schedule
+> ON428-A, `forms/on428a.py`); for the other provinces and territories, provincial tax
 > (line 42800) is not calculated yet: enter it by hand, or the refund will be
 > too high. Rates and form lines are added form by form, each taken from official Canada
 > Revenue Agency (CRA) and provincial sources and cited in
